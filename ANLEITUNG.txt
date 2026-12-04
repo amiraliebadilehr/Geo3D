@@ -1,0 +1,19 @@
+Geo3D als App (Windows / Mac)
+==============================
+Einmalig (ca. 5 Minuten)
+1. Auf github.com einloggen, oben rechts "+" > "New repository".
+   Name: geo3d   | Public wählen | "Create repository".
+2. Auf der neuen Seite "uploading an existing file" anklicken.
+3. ALLE Dateien aus diesem entpackten Ordner (index.html, sw.js, manifest.webmanifest, 4 PNG-Bilder, .nojekyll)
+   ins Fenster ziehen. Unten "Commit changes".
+4. Oben "Settings" > links "Pages" > bei "Branch" main und "/ (root)" wählen > "Save".
+5. Nach 1-2 Minuten steht oben auf der Pages-Seite die Adresse: https://DEIN-NAME.github.io/geo3d/
+6. Adresse in Chrome oder Edge öffnen > in der Adressleiste rechts auf das Symbol "Installieren" (Bildschirm mit Pfeil)
+   > "Installieren". Geo3D hat jetzt ein eigenes Fenster und Symbol (Startmenü bzw. Programme/Dock) und läuft auch ohne Internet.
+   (Auf dem Mac in Safari: Ablage > "Zum Dock hinzufügen".)
+Diese Adresse schickst du auch den Kollegen.
+
+Bei jedem Update
+- Du bekommst von mir nur eine neue index.html. Auf GitHub im Repository auf index.html > Stift-Symbol (Edit)
+  oder "Add file > Upload files" und die neue index.html hochladen > "Commit changes".
+- Alle, die die App oder den Link nutzen, bekommen die neue Version beim nächsten Öffnen automatisch.
