@@ -266,7 +266,7 @@ html { -webkit-text-size-adjust: 100%; }
         <dt>Prisma(A, B, C, …, w)</dt><dd>Grundfläche und Vektor w</dd>
         <dt>Volumen(K), Flaeche(K)</dt><dd>Volumen, Oberfläche, Flächeninhalt</dd>
       </dl>
-      <p class="ver">Geo3D <span id="ver">Version 17 · 08.12.2026</span></p>
+      <p class="ver">Geo3D <span id="ver">Version 20 · 08.12.2026</span></p>
     </details>
     <div class="grip" id="grip" role="separator" aria-orientation="vertical" title="Breite ändern (ziehen)"></div>
   </aside>
@@ -361,7 +361,7 @@ html { -webkit-text-size-adjust: 100%; }
     <select id="rw-ang" title="Winkelmaß bei trigonometrischen Gleichungen"><option value="rad">Bogenmaß</option><option value="deg">Grad</option></select>
     <button class="chip" type="button" id="rw-x" aria-label="Gleichungslöser schließen">×</button>
   </div>
-  <form class="rw-in" id="rw-form"><input id="rw-in" type="text" autocomplete="off" spellcheck="false" placeholder="Gleichung eingeben, z. B. x² − 3x = 4"><button class="chip solid" type="submit">Lösen</button></form>
+  <form class="rw-in" id="rw-form"><input id="rw-in" type="text" autocomplete="off" spellcheck="false" placeholder="Gleichung: x² − 3x = 4   oder System: x + y = 3; x − y = 1"><button class="chip solid" type="submit">Lösen</button></form>
   <div class="rw-b" id="rw-b"></div>
 </aside>
 
@@ -375,7 +375,7 @@ html { -webkit-text-size-adjust: 100%; }
       <li><code>(1, 2)</code>: Punkt. <code>y = 2x + 1</code>, <code>x² + y² = 4</code>: Gerade, Kreis, Kegelschnitt. <code>y &gt; x²</code>: Bereich.</li>
       <li><code>f'(x)</code>, <code>f''(x)</code>: Ableitungen. <code>f(x) = a·x²</code>: Schar mit Schieberegler.</li>
       <li><code>Extremum(f)</code>, <code>NST(f)</code>, <code>WP(f)</code>, <code>Schnittpunkte(f, g)</code>, <code>Tangente(f, 2)</code>, <code>Integral(f, 0, 2)</code>, <code>Kurvendiskussion(f)</code></li>
-      <li><b>Gleichungslöser</b> (Knopf oben): leeres Fenster, in das du eine Gleichung eintippst. Unter jeder Analyse-Zeile (Schnittpunkte, NST, Extremum, WP) und im Raum unter Schnitt, Abstand und Winkel steht außerdem „Rechenweg“. <code>Löse(x²-3x=4)</code> löst jede Gleichung Schritt für Schritt, <code>Löse(sin(x)=0.5, Grad)</code> in Grad. Oben im Fenster: Mitternachts- oder pq-Formel.</li>
+      <li><b>Gleichungslöser</b> (Knopf oben): leeres Fenster, in das du eine Gleichung oder ein Gleichungssystem (mit „;“ getrennt, z. B. <code>x+y=3; x-y=1</code>) eintippst. Unter jeder Analyse-Zeile (Schnittpunkte, NST, Extremum, WP) und im Raum unter Schnitt, Abstand und Winkel steht außerdem „Rechenweg“. <code>Löse(x²-3x=4)</code> löst jede Gleichung Schritt für Schritt, <code>Löse(sin(x)=0.5, Grad)</code> in Grad. Oben im Fenster: Mitternachts- oder pq-Formel.</li>
       <li>Zeilen dürfen sich auf Funktionen weiter unten beziehen.</li>
     </ul>
     <ul class="only3d">
@@ -786,6 +786,7 @@ function schnitt(args, ctx) {
     const out = (P) => { if (!P.length) ctx.notes.push('Die Objekte schneiden sich nicht.'); else ctx.notes.push(P.map((p, i) => 'S' + (P.length > 1 ? subIdx(i + 1) : '') + pt(p)).join(',  ')); return multi(mk(P)); };
     const [c0, o0] = zc(a) ? [a, b] : zc(b) ? [b, a] : [null, null];
     if (c0 && isLineLike(o0)) {
+      { const l0 = lineOf(o0); ctx.rw.push({ kind: 'geo3', op: 'schnitt', title: 'Gerade und Kreis', a: { t: 'line', p: l0.p, d: l0.d }, b: { t: 'circle', m: c0.m, r: c0.r } }); }
       const l = lineOf(o0), pm = V.sub(l.p, c0.m), A = V.dot(l.d, l.d), B = 2 * V.dot(l.d, pm), C = V.dot(pm, pm) - c0.r * c0.r, D = B * B - 4 * A * C;
       if (D < -1e-12 * Math.max(1, B * B)) return out([]);
       const sq = Math.sqrt(Math.max(0, D)), ts = D < 1e-12 * Math.max(1, B * B) ? [-B / (2 * A)] : [(-B - sq) / (2 * A), (-B + sq) / (2 * A)];
@@ -843,6 +844,7 @@ function schnitt(args, ctx) {
   }
   if (isLineLike(a) && b.type === 'sphere') {
     const l = lineOf(a), w = V.sub(l.p, b.m);
+    ctx.rw.push({ kind: 'geo3', op: 'schnitt', title: 'Gerade und Kugel', a: { t: 'line', p: l.p, d: l.d }, b: { t: 'sphere', m: b.m, r: b.r } });
     const A = V.dot(l.d, l.d), B = 2 * V.dot(w, l.d), C = V.dot(w, w) - b.r * b.r, D = B * B - 4 * A * C;
     if (D < -1e-9 * Math.max(1, A * C * 4)) { note('Die Gerade verfehlt die Kugel (Passante).'); return empty(); }
     const ts = Math.abs(D) < 1e-9 * Math.max(1, B * B) ? [-B / (2 * A)] : [(-B - Math.sqrt(D)) / (2 * A), (-B + Math.sqrt(D)) / (2 * A)];
@@ -2919,7 +2921,7 @@ function finish(sols, L, R, ctx, original) {
 
 /* Hauptfunktion: Text -> Schritte */
 function parseEquationText(src, ctx0) {
-  let s = String(src).trim().replace(/≤|≥|<=|>=/g, '') ;
+  let s = String(typeof normalizeSrc === 'function' ? normalizeSrc(String(src).replace(/(\d),(\d)/g, '$1.$2')) : src).trim().replace(/≤|≥|<=|>=/g, '') ;
   const parts = s.split(/=/);
   if (parts.length > 2) err('Nur ein „=“ ist erlaubt.');
   return parts.map((p) => p.trim());
@@ -3540,7 +3542,7 @@ function quotRoot(A, N) {
   const v = rf(A) / Math.sqrt(rf(N));
   return { v, h: s.m === 1 ? rH(rdiv(A, s.c)) : radH(coef, s.m), s };
 }
-const lab4 = ['I', 'II', 'III', 'IV'];
+const lab4 = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 function normRow(r) {
   let L = 1; r.forEach((c) => { L = lcmInt(L, c.d); });
   const ints = r.map((c) => (c.n * L) / c.d); let g = 0; ints.forEach((v) => { g = ig(g, v); });
@@ -3860,16 +3862,88 @@ function rwSpurG(ctx, a) {
   ctx.res(out.length ? out.join('<br>') : 'Keine Spurgeraden.');
 }
 
+
+/* ----- Gerade und Kreis / Kugel ----- */
+function rwLineSphere(ctx, L, S, dim) {
+  const P = rv(L.p, dim), u = rv(L.d, dim), M = rv(S.m, dim), r2 = rv([S.r * S.r], 1)[0];
+  const nm = G_NAMES.slice(0, dim), circ = dim === 2;
+  ctx.sect('Gegeben');
+  setLine(ctx, 'g', P, u, 't');
+  ctx.eq((circ ? 'Kreis k: &nbsp;' : 'Kugel K: &nbsp;') + nm.map((v, i) => '(' + v + (rz(M[i]) ? '' : (rsg(M[i]) > 0 ? ' − ' : ' + ') + rH(rabs(M[i]))) + ')' + sup(2)).join(' + ') + ' = ' + rH(r2));
+  ctx.sect('Gerade in die ' + (circ ? 'Kreis' : 'Kugel') + 'gleichung einsetzen');
+  ctx.txt('Jeder Punkt der Geraden hat die Koordinaten:');
+  nm.forEach((v, i) => ctx.eq(v + ' = ' + polyH([P[i], u[i]], 't')));
+  ctx.txt('Eingesetzt:');
+  ctx.eq(nm.map((v, i) => '(' + polyH([rsub(P[i], M[i]), u[i]], 't') + ')' + sup(2)).join(' + ') + ' = ' + rH(r2));
+  const w = vsub(P, M), A = vdot(u, u), B = rmul(R(2), vdot(u, w)), C = rsub(vdot(w, w), r2);
+  ctx.eq(polyH([rsub(vdot(w, w), R0), rmul(R(2), vdot(u, w)), A], 't') + ' = ' + rH(r2), 'ausmultiplizieren und zusammenfassen');
+  ctx.eq(polyH([C, B, A], 't') + ' = 0', '| − ' + rH(r2));
+  ctx.txt('Das ist eine quadratische Gleichung in t. Die Anzahl der Lösungen entscheidet: zwei Lösungen ⇒ Sekante (zwei Schnittpunkte), eine Lösung ⇒ Tangente (Berührpunkt), keine ⇒ Passante.');
+  const c2 = Object.assign({}, ctx, { v: 't' });
+  ctx.sect('Quadratische Gleichung lösen');
+  const sols = solvePolyZero([C, B, A], c2, 0).slice().sort((p, q) => p.v - q.v);
+  ctx.sect('Schnittpunkte berechnen');
+  if (!sols.length) { ctx.res('Die Gerade ist eine <b>Passante</b>: kein Schnittpunkt.'); return; }
+  ctx.txt(sols.length === 1 ? 'Die Gerade berührt (Tangente). t in die Geradengleichung einsetzen:' : 'Beide t-Werte in die Geradengleichung einsetzen:');
+  const out = [];
+  sols.forEach((s, i) => {
+    const lbl = 'S' + (sols.length > 1 ? sub(i + 1) : '');
+    const pv = P.map((p, k) => rf(p) + rf(u[k]) * s.v);
+    const sr = s.r || (() => { const q = toR(Math.round(s.v * 1e9) / 1e9); return q && q.d <= 1000 && !String(s.h).includes('√') ? q : null; })();
+    if (sr) { const S2 = vadd(P, vscale(u, sr)); ctx.eq(lbl + ' = ' + vecH(P) + ' + ' + rpar(sr) + '·' + vecH(u) + ' = ' + vecH(S2)); out.push(lbl + ptH(S2)); }
+    else { const h = '(' + pv.map((x) => dec4(x)).join(' | ') + ')'; ctx.eq('t = ' + s.h + ' &nbsp;⇒&nbsp; ' + lbl + ' ≈ ' + h); out.push(lbl + ' ≈ ' + h); }
+  });
+  ctx.res((sols.length === 1 ? 'Tangente, Berührpunkt &nbsp;' : 'Sekante, Schnittpunkte &nbsp;') + out.join(',&nbsp;&nbsp; '));
+}
+
+/* ----- Lineares Gleichungssystem aus Text ----- */
+function solveLGS(src, opts = {}) {
+  const ctx = mkCtx(Object.assign({}, opts, { v: 'x' }));
+  const eqs = String(src).replace(/(\d),(\d)/g, '$1.$2').split(/;|\n|,/).map((x) => (typeof normalizeSrc === 'function' ? normalizeSrc(x) : x).trim()).filter(Boolean);
+  if (eqs.length < 2) err('Mehrere Gleichungen mit „;“ oder Zeilenumbruch trennen, z. B. x + y = 3; x − y = 1');
+  const bad = /\b(sin|cos|tan|ln|log|exp|sqrt|abs|arcsin|arccos|arctan|pi|e)\b/gi;
+  const letters = []; eqs.join(' ').replace(bad, '').replace(/[A-Za-z]/g, (c) => { if (!letters.includes(c)) letters.push(c); return c; });
+  const pref = ['x', 'y', 'z']; const names = pref.filter((c) => letters.includes(c)).concat(letters.filter((c) => !pref.includes(c)).sort());
+  if (!names.length) err('In den Gleichungen kommt keine Unbekannte vor.');
+  if (names.length > 4) err('Es sind höchstens vier Unbekannte möglich.');
+  const pctx = { scope: new Map(), missing: new Set() };
+  const rows = [];
+  ctx.sect('Gleichungssystem');
+  eqs.forEach((e, i) => {
+    const parts = e.split('=');
+    if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) err('Jede Gleichung braucht genau ein „=“: ' + e);
+    const L = parseFnAst(parts[0], pctx, names), Rr = parseFnAst(parts[1], pctx, names);
+    const F = AB('sub', L, Rr);
+    const at = (vec) => evalC(mapAst(F, (m) => (m.t === 'var' ? AN(vec[m.i] || 0) : undefined)));
+    const c0 = at([]), co = names.map((_, k) => { const v = []; v[k] = 1; return at(v) - c0; });
+    const chk = at(names.map((_, k) => k + 2)), exp = co.reduce((s2, c, k) => s2 + c * (k + 2), c0);
+    if (![c0, ...co].every(Number.isFinite) || Math.abs(chk - exp) > 1e-7 * Math.max(1, Math.abs(exp))) err('Die Gleichung „' + e + '“ ist nicht linear.');
+    const rr = [...co.map((c) => rv([c], 1)[0]), rv([-c0], 1)[0]];
+    rows.push(rr);
+    ctx.eq(lab4[i] + ': &nbsp;' + ah(L) + ' = ' + ah(Rr));
+  });
+  if (pctx.missing.size) err('Unbekannter Parameter: ' + [...pctx.missing].join(', '));
+  ctx.txt('Mit der Anzahl der Gleichungen (' + rows.length + ') und der Unbekannten (' + names.length + ') ergibt sich: ' + (rows.length < names.length ? 'weniger Gleichungen als Unbekannte, also meist unendlich viele Lösungen.' : 'ein Gleichungssystem, das mit dem Gauß-Verfahren gelöst wird.'));
+  ctx.sect('Gauß-Verfahren');
+  const g = gauss(ctx, rows, names, 't');
+  ctx.sect('Lösungsmenge');
+  if (g.kind === 'none') ctx.res('Das System hat <b>keine Lösung</b>: L = { }');
+  else if (g.kind === 'unique') ctx.res('L = { ( ' + names.map((v, i) => rH(g.sol[i][0])).join(' | ') + ' ) } &nbsp;&nbsp;mit &nbsp;' + names.map((v, i) => v + ' = ' + rH(g.sol[i][0])).join(',&nbsp; '));
+  else { ctx.res('Unendlich viele Lösungen, abhängig von t:<br>' + names.map((v, i) => v + ' = ' + (g.sol[i][1].n === 0 ? rH(g.sol[i][0]) : affH(g.sol[i], 't'))).join(',&nbsp;&nbsp; ')); }
+  return { steps: ctx.steps, sols: [], v: names[0] };
+}
+
 /* Einstieg aus der Engine: {op, a, b} mit a, b = {t:'pt'|'line'|'plane', p, d, n} */
 function solve3D(rw, opts = {}) {
   const ctx = mkCtx(Object.assign({}, opts, { v: 'x' })), a = rw.a, b = rw.b;
-  const dim = [a, b].every((o) => (o.p ? Math.abs(o.p[2]) < 1e-12 : true) && (o.d && o.t === 'line' ? Math.abs(o.d[2]) < 1e-12 : true) && o.t !== 'plane') ? 2 : 3;
+  const dim = [a, b].every((o) => (o.p ? Math.abs(o.p[2]) < 1e-12 : true) && (o.d && o.t === 'line' ? Math.abs(o.d[2]) < 1e-12 : true) && o.t !== 'plane' && o.t !== 'sphere') ? 2 : 3;
   if (rw.op === 'schnitt') {
     const k = a.t + b.t;
     if (k === 'lineline') rwLineLine(ctx, a, b, dim);
     else if (k === 'lineplane') rwLinePlane(ctx, a, b);
     else if (k === 'planeline') rwLinePlane(ctx, b, a);
     else if (k === 'planeplane') rwPlanePlane(ctx, a, b);
+    else if (k === 'linecircle' || k === 'linesphere') rwLineSphere(ctx, a, b, k === 'linecircle' ? 2 : 3);
     else err('Für diese Kombination gibt es noch keinen Rechenweg.');
   } else if (rw.op === 'abstand') {
     rwDist(ctx, a, b);
@@ -3883,11 +3957,11 @@ function solve3D(rw, opts = {}) {
   return { steps: ctx.steps, sols: [], v: 'x' };
 }
 
-return { solve3D, solveAnalysis, solveText, strip, ah, polyH, a2p, a2r, R, toR, rH, finish, solveEq, mkCtx, solvePolyZero };
+return { solveLGS, solve3D, solveAnalysis, solveText, strip, ah, polyH, a2p, a2r, R, toR, rH, finish, solveEq, mkCtx, solvePolyZero };
 })();
 
 /*SOLVER_END*/
-root.Geo = { solver: Solver, runRw: (rw, opts) => (rw.kind === 'geo3' ? Solver.solve3D(rw, opts) : rw.kind === 'text' ? Solver.solveText(rw.src, Object.assign({}, rw.opts, opts), rw.scope) : Solver.solveAnalysis(rw.kind, rw.asts, opts, undefined, rw.names)), evaluateAll, V, describe, exact, num, dec, pt, planeEq };
+root.Geo = { solver: Solver, runRw: (rw, opts) => (rw.kind === 'lgs' ? Solver.solveLGS(rw.src, opts) : rw.kind === 'geo3' ? Solver.solve3D(rw, opts) : rw.kind === 'text' ? Solver.solveText(rw.src, Object.assign({}, rw.opts, opts), rw.scope) : Solver.solveAnalysis(rw.kind, rw.asts, opts, undefined, rw.names)), evaluateAll, V, describe, exact, num, dec, pt, planeEq };
 if (typeof module !== 'undefined') module.exports = root.Geo;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -5316,13 +5390,13 @@ function rwRefresh() {
   if (rwCur.row !== undefined) { const r = results[rwCur.row]; if (r && !r.error && r.rw && r.rw.length) rwCur = { rw: r.rw[0], row: rwCur.row }; else return; }
   rwRender();
 }
-function rwHint() { rwBody.innerHTML = '<div class="hint">Gleichung oben eingeben und „Lösen“ drücken, z. B. x² − 3x = 4 oder sin(x) = 0,5. Unter Zeilen mit Schnittpunkte, NST, Extremum oder WP gibt es außerdem „Rechenweg“. In der Eingabespalte geht auch <code>Löse(x²-3x=4)</code>.</div>'; }
+function rwHint() { rwBody.innerHTML = '<div class="hint">Gleichung oben eingeben und „Lösen“ drücken, z. B. x² − 3x = 4 oder sin(x) = 0,5. Für ein Gleichungssystem die Gleichungen mit Semikolon trennen: x + y = 3; x − y = 1. Unter Zeilen mit Schnittpunkte, NST, Extremum oder WP gibt es außerdem „Rechenweg“. In der Eingabespalte geht auch <code>Löse(x²-3x=4)</code>.</div>'; }
 $('#t-rw').onclick = () => { if (rwEl.hidden) { rwCur = null; rwEl.hidden = false; $('#t-rw').setAttribute('aria-pressed', 'true'); $('#rw-t').textContent = 'Gleichungslöser'; $('#rw-in').value = ''; rwHint(); $('#rw-in').focus(); } else { rwEl.hidden = true; $('#t-rw').setAttribute('aria-pressed', 'false'); } };
 $('#rw-x').onclick = () => { rwEl.hidden = true; $('#t-rw').setAttribute('aria-pressed', 'false'); };
 $('#rw-quad').value = state.settings.quad; $('#rw-ang').value = state.settings.angle;
 $('#rw-quad').onchange = (e) => { state.settings.quad = e.target.value; save(); rwRender(); };
 $('#rw-ang').onchange = (e) => { state.settings.angle = e.target.value; save(); rwRender(); };
-$('#rw-form').onsubmit = (e) => { e.preventDefault(); const v = $('#rw-in').value.trim(); if (v) rwOpen({ rw: { kind: 'text', title: 'Gleichung lösen', src: v, opts: {}, scope: new Map() } }); };
+$('#rw-form').onsubmit = (e) => { e.preventDefault(); const v = $('#rw-in').value.trim(); if (v) rwOpen({ rw: (v.match(/=/g) || []).length >= 2 ? { kind: 'lgs', title: 'Gleichungssystem', src: v } : { kind: 'text', title: 'Gleichung lösen', src: v, opts: {}, scope: new Map() } }); };
 (function () { // Fenster verschieben
   const h = $('#rw-h'); let d = null;
   h.addEventListener('pointerdown', (e) => { if (e.target.closest('select,button')) return; const r = rwEl.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top }; h.setPointerCapture(e.pointerId); });
