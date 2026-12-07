@@ -135,6 +135,42 @@ html { -webkit-text-size-adjust: 100%; }
 .hidebtn { min-height: 34px; padding: 4px 10px; font-size: 13px; }
 #show-side { display: none; }
 .app.collapsed #show-side { display: inline-flex; align-items: center; }
+
+/* Rechenweg-Fenster */
+.rw { position: fixed; z-index: 30; right: 14px; bottom: 14px; width: min(520px, calc(100vw - 28px)); height: min(70vh, 640px); min-width: 300px; min-height: 200px; max-width: calc(100vw - 20px); max-height: calc(100vh - 20px); display: flex; flex-direction: column; resize: both; overflow: hidden; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 34px rgba(0,0,0,.28); }
+.rw[hidden] { display: none; }
+.rw-h { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); cursor: move; user-select: none; touch-action: none; flex-wrap: wrap; }
+.rw-h b { font-family: var(--f-head); font-size: 14px; flex: 1 1 100px; white-space: nowrap; }
+.rw-h .chip { min-height: 26px; padding: 0 10px; flex: 0 0 auto; }
+.rw-h select { width: auto; flex: 0 0 auto; max-width: 48%; font-size: 12.5px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--chip); }
+.rw-in { display: flex; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.rw-in input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.rw-b { flex: 1; overflow: auto; padding: 4px 14px 16px; font-size: 15px; line-height: 1.5; }
+.rw-b h4 { margin: 16px 0 4px; font-family: var(--f-head); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.rw-b .eq { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 0; flex-wrap: wrap; }
+.rw-b .eq .m { min-width: 0; overflow-wrap: anywhere; }
+.rw-b .eq .w { font-size: 12px; color: var(--muted); margin-left: auto; text-align: right; }
+.rw-b p { margin: 4px 0; font-size: 13.5px; color: var(--muted); }
+.rw-b p b { color: var(--fg); }
+.rw-b pre { font-family: var(--f-mono); font-size: 13px; background: var(--chip); border-radius: 8px; padding: 8px 10px; overflow-x: auto; margin: 6px 0; }
+.rw-b .res { margin: 14px 0 6px; padding: 10px 12px; background: var(--chip); border-left: 3px solid var(--ok); border-radius: 6px; font-size: 16px; }
+.rw-b .dim { font-size: 12.5px; color: var(--muted); }
+.rw-b .err { color: var(--bad); padding: 10px 0; }
+.rw-b .hint { color: var(--muted); font-size: 13px; padding: 12px 0; }
+.rw sup, .rw sub { font-size: .7em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.25; }
+.fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+.fr > span:last-child { padding: 0 3px; }
+.vc { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 7px; padding: 0 6px; margin: 0 2px; line-height: 1.3; }
+.rt { display: inline-flex; align-items: stretch; vertical-align: middle; }
+.rs { font-size: 1.2em; line-height: 1; padding-right: 1px; }
+.ro { border-top: 1.5px solid currentColor; padding: 0 3px; margin-top: .12em; }
+.ri { font-size: .65em; align-self: flex-start; margin-right: -2px; }
+.rwb { margin: 3px 0 0; padding: 2px 10px; min-height: 24px; font-size: 12px; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 12px; cursor: pointer; }
+.rwb:hover { background: var(--accent); color: var(--accent-fg); }
+@media (max-width: 820px) { .rw { right: 6px; left: 6px; bottom: 6px; width: auto; height: 62vh; } }
+.stage.min .tools:not(.tools2) > :not(.keep) { display: none !important; }
+.stage.min2 .tools2 { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 
 .guide-bg { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10,14,20,.55); }
@@ -216,7 +252,7 @@ html { -webkit-text-size-adjust: 100%; }
         <dt>Schnitt(a, b)</dt><dd>Gerade, Ebene, Kugel untereinander</dd>
         <dt>Abstand(a, b)</dt><dd>Punkt, Gerade, Ebene</dd>
         <dt>Winkel(a, b)</dt><dd>Gerade, Ebene, Vektoren; Winkel(A, B, C) bei B</dd>
-        <dt>Lot(P, g)</dt><dd>Lotfußpunkt auf Gerade oder Ebene</dd>
+        <dt>Spurpunkte(g) · Spurpunkte(E)</dt><dd>Durchstoßpunkte einer Geraden durch die Koordinatenebenen bzw. Achsenschnittpunkte einer Ebene</dd><dt>Spurgeraden(E)</dt><dd>Schnittgeraden der Ebene mit den drei Koordinatenebenen</dd><dt>Lot(P, g)</dt><dd>Lotfußpunkt auf Gerade oder Ebene</dd>
         <dt>Spiegelung(P, X)</dt><dd>Spiegelpunkt an Punkt, Gerade, Ebene</dd>
         <dt>Mittelpunkt(A, B)</dt><dd>Mitte einer Strecke</dd>
         <dt>Kreuzprodukt(u, v)</dt><dd>oder u × v</dd>
@@ -230,14 +266,17 @@ html { -webkit-text-size-adjust: 100%; }
         <dt>Prisma(A, B, C, …, w)</dt><dd>Grundfläche und Vektor w</dd>
         <dt>Volumen(K), Flaeche(K)</dt><dd>Volumen, Oberfläche, Flächeninhalt</dd>
       </dl>
-      <p class="ver">Geo3D <span id="ver">Version 11 · 04.12.2026</span></p>
+      <p class="ver">Geo3D <span id="ver">Version 17 · 08.12.2026</span></p>
     </details>
     <div class="grip" id="grip" role="separator" aria-orientation="vertical" title="Breite ändern (ziehen)"></div>
   </aside>
   <main class="stage">
     <div class="tools" role="toolbar" aria-label="Ansicht">
-      <button class="chip solid" type="button" id="show-side" title="Eingabespalte einblenden">▶ Eingabe</button>
-      <button class="chip" type="button" id="open-guide" title="Kurze Anleitung anzeigen">? Anleitung</button>
+      <button class="chip solid keep" type="button" id="show-side" data-keep title="Eingabespalte einblenden">▶ Eingabe</button>
+      <button class="chip keep" type="button" id="open-guide" title="Kurze Anleitung anzeigen">? Anleitung</button>
+      <button class="chip keep" type="button" id="t-rw" aria-pressed="false" title="Gleichungslöser ein-/ausblenden: eigene Gleichung eingeben und Schritt für Schritt lösen">Gleichungslöser</button>
+      <button class="chip keep" type="button" id="t-more" aria-pressed="false" title="Gitter, Achsen, Zahlen, Bereich, Bild ein-/ausblenden">Ansicht ▾</button>
+      <button class="chip keep" type="button" id="t-draw" aria-pressed="false" title="Stift, Text, Radierer, Verbinden ein-/ausblenden">Zeichnen ▾</button>
       <div class="grp only3d">
         <button class="chip" type="button" data-view="std">Standard</button>
         <button class="chip" type="button" data-view="top">Oben</button>
@@ -314,6 +353,18 @@ html { -webkit-text-size-adjust: 100%; }
   </div>
 </div>
 
+
+<aside class="rw" id="rw" hidden aria-label="Gleichungslöser">
+  <div class="rw-h" id="rw-h">
+    <b id="rw-t">Gleichungslöser</b>
+    <select id="rw-quad" title="Formel für quadratische Gleichungen"><option value="mitternacht">Mitternachtsformel</option><option value="pq">pq-Formel</option></select>
+    <select id="rw-ang" title="Winkelmaß bei trigonometrischen Gleichungen"><option value="rad">Bogenmaß</option><option value="deg">Grad</option></select>
+    <button class="chip" type="button" id="rw-x" aria-label="Gleichungslöser schließen">×</button>
+  </div>
+  <form class="rw-in" id="rw-form"><input id="rw-in" type="text" autocomplete="off" spellcheck="false" placeholder="Gleichung eingeben, z. B. x² − 3x = 4"><button class="chip solid" type="submit">Lösen</button></form>
+  <div class="rw-b" id="rw-b"></div>
+</aside>
+
 <div class="guide-bg" id="guide-bg" hidden role="dialog" aria-modal="true" aria-labelledby="guide-t">
   <div class="guide">
     <h2 id="guide-t">Kurzanleitung</h2>
@@ -324,6 +375,7 @@ html { -webkit-text-size-adjust: 100%; }
       <li><code>(1, 2)</code>: Punkt. <code>y = 2x + 1</code>, <code>x² + y² = 4</code>: Gerade, Kreis, Kegelschnitt. <code>y &gt; x²</code>: Bereich.</li>
       <li><code>f'(x)</code>, <code>f''(x)</code>: Ableitungen. <code>f(x) = a·x²</code>: Schar mit Schieberegler.</li>
       <li><code>Extremum(f)</code>, <code>NST(f)</code>, <code>WP(f)</code>, <code>Schnittpunkte(f, g)</code>, <code>Tangente(f, 2)</code>, <code>Integral(f, 0, 2)</code>, <code>Kurvendiskussion(f)</code></li>
+      <li><b>Gleichungslöser</b> (Knopf oben): leeres Fenster, in das du eine Gleichung eintippst. Unter jeder Analyse-Zeile (Schnittpunkte, NST, Extremum, WP) und im Raum unter Schnitt, Abstand und Winkel steht außerdem „Rechenweg“. <code>Löse(x²-3x=4)</code> löst jede Gleichung Schritt für Schritt, <code>Löse(sin(x)=0.5, Grad)</code> in Grad. Oben im Fenster: Mitternachts- oder pq-Formel.</li>
       <li>Zeilen dürfen sich auf Funktionen weiter unten beziehen.</li>
     </ul>
     <ul class="only3d">
@@ -719,9 +771,11 @@ const planeAnchor = (pl) => V.mul(pl.n, pl.d / V.dot(pl.n, pl.n));
 const multi = (items) => ({ k: 'g', type: 'multi', items });
 const empty = () => multi([]);
 
+const rwDesc = (x) => (isVec(x) ? { t: 'pt', p: cv(x) } : isLineLike(x) ? (({ p, d }) => ({ t: 'line', p, d }))(lineOf(x)) : isPlane(x) ? { t: 'plane', n: x.n, d: x.d } : null);
+function pushRw(ctx, op, title, a, b) { if (!ctx || !ctx.rw) return; const da = rwDesc(a), db = rwDesc(b); if (da && db) ctx.rw.push({ kind: 'geo3', op, title, a: da, b: db }); }
 function schnitt(args, ctx) {
   if (args.length === 2 && args.some(isFn)) args = args.map((x) => (isFn(x) ? x : lineToFn(x) || x));
-  if (args.length === 2 && args.every(isFn)) { if (args.some((a) => a.nargs !== 1)) err('Schnitt: nur für Funktionen einer Variablen'); return intersectFns(args[0], args[1], -30, 30, ctx); }
+  if (args.length === 2 && args.every(isFn)) { if (args.some((a) => a.nargs !== 1)) err('Schnitt: nur für Funktionen einer Variablen'); ctx.rw.push({ kind: 'schnitt', title: 'Schnittpunkte', asts: [args[0].ast, args[1].ast], names: [args[0].name || args[0].label, args[1].name || args[1].label] }); return intersectFns(args[0], args[1], -30, 30, ctx); }
   if (args.length !== 2) err('Schnitt(a, b) braucht genau zwei Objekte');
   let [a, b] = args;
   if (isVec(a) || isVec(b)) err('Schnitt: Punkte können nicht geschnitten werden');
@@ -750,6 +804,7 @@ function schnitt(args, ctx) {
   const rank = (g) => (isLineLike(g) ? 0 : g.type === 'plane' ? 1 : g.type === 'sphere' ? 2 : 3);
   if (rank(a) > rank(b)) [a, b] = [b, a];
   const note = (s) => ctx.notes.push(s);
+  if ((isLineLike(a) && (isLineLike(b) || b.type === 'plane')) || (a.type === 'plane' && b.type === 'plane')) pushRw(ctx, 'schnitt', 'Schnitt', a, b);
 
   if (isLineLike(a) && isLineLike(b)) {
     const l1 = lineOf(a), l2 = lineOf(b), c = V.cross(l1.d, l2.d), w = V.sub(l2.p, l1.p);
@@ -823,11 +878,12 @@ function anchorOf(x) {
 function distPointLine(P, l) { return V.len(V.cross(V.sub(P, l.p), l.d)) / V.len(l.d); }
 function distPointPlane(P, pl) { return Math.abs(V.dot(pl.n, P) - pl.d) / V.len(pl.n); }
 
-function abstand(args) {
+function abstand(args, ctx) {
   if (args.length !== 2) err('Abstand(a, b) braucht zwei Objekte');
   let [a, b] = args;
   const rank = (x) => (isVec(x) ? 0 : isLineLike(x) ? 1 : isPlane(x) ? 2 : 3);
   if (rank(a) > rank(b)) [a, b] = [b, a];
+  if (rank(a) < 3 && rank(b) < 3) pushRw(ctx, 'abstand', 'Abstand', a, b);
   if (isVec(a) && isG(b) && b.type === 'circle') return Math.abs(V.len(V.sub(cv(a), b.m)) - b.r);
   if (isVec(b) && isG(a) && a.type === 'circle') return Math.abs(V.len(V.sub(cv(b), a.m)) - a.r);
   if (rank(a) === 3 || rank(b) === 3) err('Abstand: nur Punkte, Geraden und Ebenen');
@@ -849,6 +905,47 @@ function abstand(args) {
   return err('Abstand: diese Kombination ist nicht möglich');
 }
 
+
+const CPL = [['xy', 2, 'z'], ['xz', 1, 'y'], ['yz', 0, 'x']];
+function spurpunkte(args, ctx) {
+  if (args.length !== 1) err('Spurpunkte(g) für eine Gerade oder Spurpunkte(E) für eine Ebene');
+  const a = args[0];
+  if (isPlane(a)) {
+    pushRw(ctx, 'spurp', 'Spurpunkte der Ebene', a, a);
+    const items = [];
+    ['x', 'y', 'z'].forEach((v, i) => {
+      if (Math.abs(a.n[i]) < 1e-12) { ctx.notes.push('Die Ebene ist parallel zur ' + v + '-Achse: kein Spurpunkt S' + v + '.'); return; }
+      const p = [0, 0, 0]; p[i] = snapNum(a.d / a.n[i]);
+      ctx.notes.push('S' + v + pt(p)); items.push({ type: 'point', p, label: 'S' + v });
+    });
+    return multi(items);
+  }
+  if (!isLineLike(a)) err('Spurpunkte: Gerade oder Ebene erwartet');
+  const l = lineOf(a); pushRw(ctx, 'spurp', 'Spurpunkte der Geraden', a, a);
+  const items = [];
+  CPL.forEach(([nm, i]) => {
+    if (Math.abs(l.d[i]) < 1e-12 * V.len(l.d)) { ctx.notes.push('Die Gerade ist parallel zur ' + nm + '-Ebene: kein Spurpunkt S' + nm + '.'); return; }
+    const t = -l.p[i] / l.d[i], p = V.add(l.p, V.mul(l.d, t)).map(snapNum); p[i] = 0;
+    ctx.notes.push('S' + nm + pt(p) + '  (Durchstoßpunkt durch die ' + nm + '-Ebene)'); items.push({ type: 'point', p, label: 'S' + nm });
+  });
+  return multi(items);
+}
+function spurgeraden(args, ctx) {
+  if (args.length !== 1 || !isPlane(args[0])) err('Spurgeraden(E) für eine Ebene, z. B. Spurgeraden(E)');
+  const a = args[0]; pushRw(ctx, 'spurg', 'Spurgeraden', a, a);
+  const items = [];
+  CPL.forEach(([nm, i]) => {
+    const o = [0, 1, 2].filter((k) => k !== i), n1 = a.n[o[0]], n2 = a.n[o[1]];
+    if (Math.abs(n1) < 1e-12 && Math.abs(n2) < 1e-12) { ctx.notes.push('Die Ebene ist parallel zur ' + nm + '-Ebene: keine Spurgerade.'); return; }
+    const d = [0, 0, 0], p = [0, 0, 0];
+    d[o[0]] = n2; d[o[1]] = -n1;
+    if (Math.abs(n2) > 1e-12) p[o[1]] = a.d / n2; else p[o[0]] = a.d / n1;
+    ctx.notes.push('s' + nm + ':  X = ' + pt(p.map(snapNum)) + ' + t·' + pt(d.map(snapNum)));
+    items.push({ type: 'line', p, d, label: 's' + nm });
+  });
+  return multi(items);
+}
+
 function winkel(args, ctx) {
   const deg = (r) => r / D2R;
   const clamp = (x) => Math.max(-1, Math.min(1, x));
@@ -862,6 +959,7 @@ function winkel(args, ctx) {
   const [a, b] = args;
   if (isVec(a) && isVec(b)) { const u = cv(a), w = cv(b); return deg(Math.acos(clamp(V.dot(u, w) / (V.len(u) * V.len(w))))); }
   const dirOf = (x) => (isLineLike(x) ? lineOf(x).d : null);
+  if ((isLineLike(a) || isPlane(a)) && (isLineLike(b) || isPlane(b))) pushRw(ctx, 'winkel', 'Winkel', isPlane(a) && isLineLike(b) ? b : a, isPlane(a) && isLineLike(b) ? a : b);
   if (isLineLike(a) && isLineLike(b)) { const u = dirOf(a), w = dirOf(b); return deg(Math.acos(clamp(Math.abs(V.dot(u, w)) / (V.len(u) * V.len(w))))); }
   if (isLineLike(a) && isPlane(b)) { const u = dirOf(a); return deg(Math.asin(clamp(Math.abs(V.dot(u, b.n)) / (V.len(u) * V.len(b.n))))); }
   if (isPlane(a) && isLineLike(b)) return winkel([b, a], ctx);
@@ -882,7 +980,7 @@ const ALIAS = {
   'länge': 'betrag', 'laenge': 'betrag', abs: 'betrag', wurzel: 'sqrt',
   'flächeninhalt': 'flaeche', flaecheninhalt: 'flaeche', 'fläche': 'flaeche', 'oberfläche': 'flaeche', oberflaeche: 'flaeche', area: 'flaeche',
   circle: 'kreis', perpendicular: 'senkrechte', parallel: 'parallele', perpendicularbisector: 'mittelsenkrechte', slope: 'steigung', lot2: 'senkrechte',
-  intersect: 'schnitt', distance: 'abstand', angle: 'winkel', line: 'gerade', plane: 'ebene', sphere: 'kugel',
+  spurpunkt: 'spurpunkte', spurgerade: 'spurgeraden', spur: 'spurpunkte', intersect: 'schnitt', distance: 'abstand', angle: 'winkel', line: 'gerade', plane: 'ebene', sphere: 'kugel',
   segment: 'strecke', vector: 'vektor', point: 'punkt', midpoint: 'mittelpunkt', mirror: 'spiegelung', volume: 'volumen',
   cross: 'kreuzprodukt', dot: 'skalarprodukt', normal: 'normale', 'normalenvektor': 'normale', direction: 'richtung',
   'richtungsvektor': 'richtung', dreieck: 'polygon', pyramid: 'pyramide', prism: 'prisma', cuboid: 'quader', wuerfel: 'quader',
@@ -1041,6 +1139,7 @@ const FUNCS = {
   richtung(a) { if (a.length !== 1 || !isLineLike(a[0])) err('Richtung(Gerade)'); return mkVec(lineOf(a[0]).d, 'V'); },
   schnitt,
   abstand,
+  spurpunkte, spurgeraden,
   winkel,
   lot(a) {
     if (a.length !== 2) err('Lot(P, Gerade/Ebene)');
@@ -1810,6 +1909,7 @@ FNCMD.stammfunktion = (r, ctx) => {
 FNCMD.nullstellen = (r, ctx) => {
   if (r.length < 1 || r.length > 3) err('Nullstellen(f) oder Nullstellen(f, a, b)');
   const f = needFn1(fnArg(r[0], ctx)), [lo, hi] = window1(f, r, ctx, 1);
+  ctx.rw.push({ kind: 'nst', title: 'Nullstellen', asts: [f.ast], names: [f.name || f.label] });
   let df = null; try { df = derive(f, 1).f; } catch (e) { df = null; }
   const rs = findRoots(f.f, lo, hi, df).slice(0, 60);
   if (!rs.length) { ctx.notes.push('Keine Nullstellen im Bereich [' + num(lo) + ', ' + num(hi) + '].'); return multi([]); }
@@ -1823,6 +1923,7 @@ FNCMD.nullstellen = (r, ctx) => {
 FNCMD.extrempunkte = (r, ctx) => {
   if (r.length < 1 || r.length > 3) err('Extrempunkte(f) oder Extrempunkte(f, a, b)');
   const f = needFn1(fnArg(r[0], ctx)), [lo, hi] = window1(f, r, ctx, 1);
+  ctx.rw.push({ kind: 'extrem', title: 'Extrempunkte', asts: [f.ast], names: [f.name || f.label] });
   const { hp, tp, sp } = analyseExtrema(f, lo, hi, ctx);
   const items = [...pointsOf('H', f, hp, ctx), ...pointsOf('T', f, tp, ctx)];
   sp.forEach((x) => ctx.notes.push('Sattelpunkt ' + ptTxt(x, snapNum(f.f(x))) + ' (waagerechte Tangente, aber kein Extremum)'));
@@ -1832,6 +1933,7 @@ FNCMD.extrempunkte = (r, ctx) => {
 FNCMD.wendepunkte = (r, ctx) => {
   if (r.length < 1 || r.length > 3) err('Wendepunkte(f) oder Wendepunkte(f, a, b)');
   const f = needFn1(fnArg(r[0], ctx)), [lo, hi] = window1(f, r, ctx, 1);
+  ctx.rw.push({ kind: 'wende', title: 'Wendepunkte', asts: [f.ast], names: [f.name || f.label] });
   const { wp, sp } = analyseInflection(f, lo, hi);
   const items = pointsOf('W', f, wp, ctx);
   sp.forEach((x) => ctx.notes.push('Sattelpunkt (Terrassenpunkt) bei x = ' + num(x)));
@@ -1841,6 +1943,7 @@ FNCMD.wendepunkte = (r, ctx) => {
 const extrOnly = (which) => (r, ctx) => {
   if (r.length < 1 || r.length > 3) err((which === 'H' ? 'Hochpunkt' : 'Tiefpunkt') + '(f) oder mit Bereich (f, a, b)');
   const f = needFn1(fnArg(r[0], ctx)), [lo, hi] = window1(f, r, ctx, 1);
+  ctx.rw.push({ kind: 'extrem', title: 'Extrempunkte', asts: [f.ast], names: [f.name || f.label] });
   const { hp, tp } = analyseExtrema(f, lo, hi, ctx), list = which === 'H' ? hp : tp;
   const items = pointsOf(which, f, list, ctx);
   if (!list.length) ctx.notes.push((which === 'H' ? 'Kein Hochpunkt' : 'Kein Tiefpunkt') + ' im Bereich [' + num(lo) + ', ' + num(hi) + '].');
@@ -1899,8 +2002,27 @@ FNCMD.schnittpunkte = (r, ctx) => {
   if (r.length !== 2 && r.length !== 4) err('Schnittpunkte(f, g) oder Schnittpunkte(f, g, a, b)');
   const f = needFn1(fnArg(r[0], ctx)), g = needFn1(fnArg(r[1], ctx));
   const lo = r.length === 4 ? numArg(r[2], ctx) : f.dom ? f.dom[0] : -30, hi = r.length === 4 ? numArg(r[3], ctx) : f.dom ? f.dom[1] : 30;
+  ctx.rw.push({ kind: 'schnitt', title: 'Schnittpunkte', asts: [f.ast, g.ast], names: [f.name || f.label, g.name || g.label] });
   return intersectFns(f, g, lo, hi, ctx);
 };
+
+const loeseCmd = (r, ctx) => {
+  if (!r.length || !r[0].trim()) err('Löse(Gleichung), z. B. Löse(x² − 3x = 4)');
+  const opts = {};
+  r.slice(1).forEach((a, i) => {
+    const t = a.trim().toLowerCase();
+    if (/^(deg|grad|°)$/.test(t)) opts.angle = 'deg';
+    else if (/^rad/.test(t)) opts.angle = 'rad';
+    else if (t) { const v = numArg(a, ctx); if (opts.lo === undefined) opts.lo = v; else opts.hi = v; }
+  });
+  const src = r[0].trim();
+  ctx.rw.push({ kind: 'text', title: 'Gleichung lösen', src, opts, scope: ctx.scope });
+  let out;
+  try { out = Solver.solveText(src, opts, ctx.scope); } catch (e) { if (e instanceof GeoError) { ctx.notes.push(e.message); return multi([]); } throw e; }
+  ctx.notes.push(out.sols.length ? 'Lösung: ' + out.v + ' ∈ { ' + out.sols.map((s) => (s.approx || !s.r ? num(s.v) : exact(s.v))).join(' ; ') + ' }' : (out.all ? 'Alle reellen Zahlen sind Lösungen.' : 'Keine reelle Lösung.'));
+  return multi([]);
+};
+FNCMD['löse'] = loeseCmd; FNCMD.loese = loeseCmd; FNCMD.rechenweg = loeseCmd; FNCMD['lösen'] = loeseCmd; FNCMD.loesen = loeseCmd; FNCMD.solve = loeseCmd;
 FNCMD.grenzwert = (r, ctx) => {
   if (r.length !== 2) err('Grenzwert(f, x₀)  oder  Grenzwert(f, unendlich)');
   const f = needFn1(fnArg(r[0], ctx));
@@ -2067,7 +2189,7 @@ function lineEq2d(g) {
 function evalLine(src, scope) {
   const s = normalizeSrc(src);
   if (!s) return { empty: true };
-  const ctx = { scope, mode: 'expr', notes: [], unit: '', extra: [], missing: new Set() };
+  const ctx = { scope, mode: 'expr', notes: [], unit: '', extra: [], missing: new Set(), rw: [] };
   let name = null, rest = s;
   const m = s.match(NAME_RE);
   if (m) {
@@ -2079,8 +2201,9 @@ function evalLine(src, scope) {
   if (fd) return makeFunc(fd[1], !!fd[2], fd[3], ctx);
   if (!name && !/[=<>]/.test(rest)) { const au = autoFunction(rest, ctx, scope); if (au) return au; }
   let value;
-  const ineq = MODE === '2d' && !/<[^<>]*,[^<>]*>/.test(rest) ? rest.match(/^(.*?)(<=|>=|<|>)(.*)$/) : null;
-  const eq = ineq ? -1 : rest.indexOf('=');
+  const cmdM = rest.match(/^([A-Za-zÀ-ÿ]+)\s*\(/), isSolveCmd = !!(cmdM && ['löse', 'loese', 'rechenweg', 'lösen', 'loesen', 'solve'].includes(cmdM[1].toLowerCase()));
+  const ineq = !isSolveCmd && MODE === '2d' && !/<[^<>]*,[^<>]*>/.test(rest) ? rest.match(/^(.*?)(<=|>=|<|>)(.*)$/) : null;
+  const eq = ineq || isSolveCmd ? -1 : rest.indexOf('=');
   if (ineq) {
     const F = implicitFn(ineq[1], ineq[3], ctx);
     value = { k: 'g', type: 'region', f: F.f, op: ineq[2], expr: ineq[1].trim() + ' ' + ineq[2].replace('<=', '≤').replace('>=', '≥') + ' ' + ineq[3].trim() };
@@ -2155,7 +2278,7 @@ function toOutput(value, name, ctx, scope) {
     }
   } else err('Nicht verständlich');
   (ctx.extra || []).forEach((g) => pushG({ ...g }, g.label || null));
-  return { name, geoms, info };
+  return { name, geoms, info, rw: ctx.rw };
 }
 
 function evaluateAll(lines, opts) {
@@ -2193,7 +2316,1578 @@ function evaluateAll(lines, opts) {
   return out;
 }
 
-root.Geo = { evaluateAll, V, describe, exact, num, dec, pt, planeEq };
+/*SOLVER_BEGIN*/
+/* ===== Rechenweg: Zahlen, Polynome, Darstellung ===== */
+const Solver = (() => {
+const ig = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
+const R = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = ig(n, d) || 1; return { n: n / g || 0, d: d / g }; };
+const R0 = R(0), R1 = R(1);
+const radd = (a, b) => R(a.n * b.d + b.n * a.d, a.d * b.d);
+const rsub = (a, b) => R(a.n * b.d - b.n * a.d, a.d * b.d);
+const rmul = (a, b) => R(a.n * b.n, a.d * b.d);
+const rdiv = (a, b) => R(a.n * b.d, a.d * b.n);
+const rneg = (a) => R(-a.n, a.d);
+const rz = (a) => a.n === 0;
+const ri = (a) => a.d === 1;
+const rf = (a) => a.n / a.d;
+const rsg = (a) => Math.sign(a.n);
+const rcmp = (a, b) => Math.sign(a.n * b.d - b.n * a.d);
+const req = (a, b) => a.n === b.n && a.d === b.d;
+const rabs = (a) => R(Math.abs(a.n), a.d);
+function rpow(a, k) { let r = R1; for (let i = 0; i < k; i++) r = rmul(r, a); return k < 0 ? rdiv(R1, rpow(a, -k)) : r; }
+function toR(v) {
+  if (!Number.isFinite(v)) return null;
+  if (Number.isInteger(v)) return R(v);
+  const f = frac(v, 100000);
+  return f && Math.abs(f[0] / f[1] - v) < 1e-12 * Math.max(1, Math.abs(v)) ? R(f[0], f[1]) : null;
+}
+
+/* ----- Polynome (Felder von Brüchen, Index = Grad) ----- */
+const ptrim = (P) => { P = P.slice(); while (P.length > 1 && rz(P[P.length - 1])) P.pop(); return P.length ? P : [R0]; };
+const pdeg = (P) => (P.length === 1 && rz(P[0]) ? -1 : P.length - 1);
+function padd(A, B) { const n = Math.max(A.length, B.length), o = []; for (let i = 0; i < n; i++) o.push(radd(A[i] || R0, B[i] || R0)); return ptrim(o); }
+function pneg(A) { return A.map(rneg); }
+function psub(A, B) { return padd(A, pneg(B)); }
+function pmul(A, B) { const o = new Array(A.length + B.length - 1).fill(R0); for (let i = 0; i < A.length; i++) for (let j = 0; j < B.length; j++) o[i + j] = radd(o[i + j], rmul(A[i], B[j])); return ptrim(o); }
+function pscale(A, c) { return ptrim(A.map((a) => rmul(a, c))); }
+function ppow(A, k) { let r = [R1]; for (let i = 0; i < k; i++) r = pmul(r, A); return r; }
+function pdivmod(A, B) {
+  A = ptrim(A); B = ptrim(B);
+  const q = new Array(Math.max(1, A.length - B.length + 1)).fill(R0);
+  let r = A.slice();
+  while (pdeg(r) >= pdeg(B) && pdeg(r) >= 0) {
+    const d = r.length - B.length, c = rdiv(r[r.length - 1], B[B.length - 1]);
+    q[d] = c;
+    r = ptrim(psub(r, pshift(pscale(B, c), d)));
+  }
+  return [ptrim(q), ptrim(r)];
+}
+function pshift(A, d) { return ptrim(new Array(d).fill(R0).concat(A)); }
+function pgcd(A, B) { A = ptrim(A); B = ptrim(B); while (pdeg(B) >= 0) { const r = pdivmod(A, B)[1]; A = B; B = r; } return pdeg(A) < 0 ? [R1] : pscale(A, rdiv(R1, A[A.length - 1])); }
+const peval = (P, x) => { let s = 0; for (let i = P.length - 1; i >= 0; i--) s = s * x + rf(P[i]); return s; };
+function pevalR(P, x) { let s = R0; for (let i = P.length - 1; i >= 0; i--) s = radd(rmul(s, x), P[i]); return s; }
+const pder = (P) => ptrim(P.slice(1).map((c, i) => rmul(c, R(i + 1))));
+const pIsZero = (P) => pdeg(P) < 0;
+
+/* ----- Termbaum -> Polynom / rationale Funktion (Variable mit Index vi) ----- */
+function a2r(n, vi) {
+  switch (n.t) {
+    case 'num': { if (n.s) return null; const r = toR(n.v); return r ? { N: [r], D: [R1] } : null; }
+    case 'par': { const r = toR(n.v); return r ? { N: [r], D: [R1] } : null; }
+    case 'var': return n.i === vi ? { N: [R0, R1], D: [R1] } : null;
+    case 'neg': { const a = a2r(n.a, vi); return a && { N: pneg(a.N), D: a.D }; }
+    case 'add': case 'sub': {
+      const a = a2r(n.a, vi), b = a2r(n.b, vi); if (!a || !b) return null;
+      const bN = n.t === 'add' ? b.N : pneg(b.N);
+      return rnorm({ N: padd(pmul(a.N, b.D), pmul(bN, a.D)), D: pmul(a.D, b.D) });
+    }
+    case 'mul': { const a = a2r(n.a, vi), b = a2r(n.b, vi); return a && b && rnorm({ N: pmul(a.N, b.N), D: pmul(a.D, b.D) }); }
+    case 'div': { const a = a2r(n.a, vi), b = a2r(n.b, vi); if (!a || !b || pIsZero(b.N)) return null; return rnorm({ N: pmul(a.N, b.D), D: pmul(a.D, b.N) }); }
+    case 'pow': {
+      if (n.b.t !== 'num' || !Number.isInteger(n.b.v) || Math.abs(n.b.v) > 40) return null;
+      const a = a2r(n.a, vi); if (!a) return null;
+      if (n.b.v >= 0) return { N: ppow(a.N, n.b.v), D: ppow(a.D, n.b.v) };
+      if (pIsZero(a.N)) return null;
+      return rnorm({ N: ppow(a.D, -n.b.v), D: ppow(a.N, -n.b.v) });
+    }
+    default: return null;
+  }
+}
+function rnorm(f) {
+  let { N, D } = f;
+  if (pIsZero(N)) return { N: [R0], D: [R1] };
+  const g = pgcd(N, D);
+  if (pdeg(g) > 0) { N = pdivmod(N, g)[0]; D = pdivmod(D, g)[0]; }
+  const lc = D[D.length - 1];
+  return { N: pscale(N, rdiv(R1, lc)), D: pscale(D, rdiv(R1, lc)) };
+}
+const a2p = (n, vi) => { const r = a2r(n, vi); return r && pdeg(r.D) === 0 && ri(r.D[0]) ? r.N : r && pdeg(r.D) === 0 ? pscale(r.N, rdiv(R1, r.D[0])) : null; };
+
+/* ===== Darstellung (HTML) ===== */
+const mi = (s) => String(s).replace(/-/g, '−');
+const SUPD = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '-': '⁻' };
+const supT = (k) => String(k).split('').map((c) => SUPD[c] || c).join('');
+const sup = (h) => '<sup>' + h + '</sup>';
+const fr = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const rt = (inner, idx) => '<span class="rt">' + (idx ? '<sup class="ri">' + idx + '</sup>' : '') + '<span class="rs">√</span><span class="ro">' + inner + '</span></span>';
+const sub = (h) => '<sub>' + h + '</sub>';
+const SUBD = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
+const subT = (k) => String(k).split('').map((c) => SUBD[+c]).join('');
+function rH(r) { return r.d === 1 ? mi(r.n) : (r.n < 0 ? '−' : '') + fr(Math.abs(r.n), r.d); }
+const rHp = (r) => (rsg(r) < 0 ? '(' + rH(r) + ')' : rH(r));
+function termH(c, k, v) {
+  // c > 0 (Betrag)
+  const vp = k === 0 ? '' : k === 1 ? v : v + sup(k);
+  const one = ri(c) && c.n === 1;
+  if (k === 0) return rH(c);
+  return (one ? '' : rH(c)) + vp;
+}
+function polyH(P, v = 'x') {
+  P = ptrim(P); let out = '', first = true;
+  for (let k = P.length - 1; k >= 0; k--) {
+    const c = P[k]; if (rz(c)) continue;
+    const t = termH(rabs(c), k, v);
+    if (first) out += (c.n < 0 ? '−' : '') + t; else out += (c.n < 0 ? ' − ' : ' + ') + t;
+    first = false;
+  }
+  return first ? '0' : out;
+}
+/* Textfassung (ohne HTML) fuer Tests und Polynomdivision */
+const strip = (h) => String(h).replace(/<span class="vc">((?:<span>.*?<\/span>)+)<\/span>/g, (m, a) => '(' + a.replace(/<\/span><span>/g, '|').replace(/<[^>]+>/g, '') + ')').replace(/<sup[^>]*>(.*?)<\/sup>/g, (m, a) => supT(a.replace(/<[^>]+>/g, ''))).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, '($1)/($2)').replace(/<span class="rs">√<\/span><span class="ro">(.*?)<\/span>/g, '√($1)').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+
+/* ----- allgemeiner Termbaum -> HTML ----- */
+const FNN = { sin: 'sin', cos: 'cos', tan: 'tan', asin: 'arcsin', acos: 'arccos', atan: 'arctan', sinh: 'sinh', cosh: 'cosh', tanh: 'tanh', ln: 'ln', log10: 'lg', exp: 'exp' };
+function numH(v, s) {
+  if (s) return s;
+  if (Number.isInteger(v)) return mi(v);
+  const r = toR(v);
+  if (r && r.d <= 1000) return rH(r);
+  return mi(dec(v, 4));
+}
+function prec(n) {
+  switch (n.t) {
+    case 'num': return n.v < 0 && !n.s ? 2 : (!n.s && !Number.isInteger(n.v) && toR(n.v) ? 3 : 5);
+    case 'var': case 'par': case 'fn': return 5;
+    case 'neg': return 2;
+    case 'add': case 'sub': return 1;
+    case 'div': return 3;
+    case 'pow': return 4;
+    default: return 3;
+  }
+}
+function ah(n, min = 0) {
+  const s = ah0(n);
+  return prec(n) < min ? '(' + s + ')' : s;
+}
+function ah0(n) {
+  switch (n.t) {
+    case 'num': return numH(n.v, n.s);
+    case 'var': return n.n || 'x';
+    case 'par': return n.n;
+    case 'neg': return '−' + ah(n.a, 3);
+    case 'add': { const b = ah(n.b, 1); return ah(n.a, 1) + (b[0] === '−' ? ' − ' + b.slice(1) : ' + ' + b); }
+    case 'sub': { const b = ah(n.b, 2); return ah(n.a, 1) + (b[0] === '−' ? ' + ' + b.slice(1) : ' − ' + b); }
+    case 'div': return fr(ah(n.a, 0), ah(n.b, 0));
+    case 'pow': {
+      if (n.b.t === 'num' && n.b.v === 0.5) return rt(ah(n.a, 0));
+      if (n.a.t === 'num' && n.a.s === 'e') return 'e' + sup(ah(n.b, 0));
+      return ah(n.a, 5) + sup(ah(n.b, 0));
+    }
+    case 'fn':
+      if (n.n === 'abs') return '|' + ah(n.a, 0) + '|';
+      if (n.n === 'sqrt') return rt(ah(n.a, 0));
+      if (n.n === 'exp') return 'e' + sup(ah(n.a, 0));
+      return (FNN[n.n] || n.n) + '(' + ah(n.a, 0) + ')';
+    default: {
+      const fs = []; (function f(m) { if (m.t === 'mul') { f(m.a); f(m.b); } else fs.push(m); })(n);
+      let out = ah(fs[0], 4);
+      for (let i = 1; i < fs.length; i++) {
+        const nx = fs[i], t = ah(nx, 4);
+        out += (nx.t === 'num' && !nx.s) || (fs[i - 1].t === 'num' && !fs[i - 1].s && nx.t === 'num') ? '·' + t : (fs[i - 1].t === 'fn' || fs[i - 1].t === 'pow') && nx.t !== 'var' ? '·' + t : t;
+      }
+      return out;
+    }
+  }
+}
+
+/* ===== Schritte sammeln ===== */
+function mkCtx(opts = {}) {
+  const steps = [];
+  return {
+    steps, v: opts.v || 'x', opts: Object.assign({ quad: 'mitternacht', angle: 'rad', lo: null, hi: null }, opts),
+    sect(t) { steps.push({ k: 'sect', h: t }); },
+    eq(h, why) { const l = steps[steps.length - 1]; if (l && l.k === 'eq' && l.h === h) { if (why && !l.why) l.why = why; return; } steps.push({ k: 'eq', h, why: why || '' }); },
+    txt(h) { steps.push({ k: 'txt', h }); },
+    pre(h) { steps.push({ k: 'pre', h }); },
+    res(h) { steps.push({ k: 'res', h }); },
+  };
+}
+const idx2 = (i, v) => v + sub(i + 1);
+function listOrdered(sols) {
+  const u = [];
+  sols.sort((a, b) => a.v - b.v).forEach((s) => { if (!u.length || Math.abs(u[u.length - 1].v - s.v) > 1e-9 * Math.max(1, Math.abs(s.v))) u.push(s); });
+  return u;
+}
+
+/* ===== Wurzeln, quadratische Gleichungen ===== */
+function sqfree(n) { let k = 1, m = n; for (let p = 2; p * p <= m; p++) while (m % (p * p) === 0) { m /= p * p; k *= p; } return [k, m]; }
+function sqrtR(r) { const [k, m] = sqfree(r.n * r.d); return { c: R(k, r.d), m }; }
+const radH = (c, m) => (req(c, R1) ? '' : rH(c)) + rt(m);
+function nrootR(r, n) {
+  // exakte n-te Wurzel einer nichtnegativen rationalen Zahl, sonst null
+  const f = (x) => { const s = Math.round(Math.pow(x, 1 / n)); for (const t of [s - 1, s, s + 1]) if (t >= 0 && Math.pow(t, n) === x) return t; return null; };
+  const a = f(r.n), b = f(r.d);
+  return a === null || b === null ? null : R(a, b);
+}
+/* p + sgn*c*sqrt(m) als Bruchdarstellung */
+function rootObj(p, c, m, sgn) {
+  const v = rf(p) + sgn * rf(c) * Math.sqrt(m);
+  if (m === 1) { const r = sgn > 0 ? radd(p, c) : rsub(p, c); return { v: rf(r), h: rH(r), r }; }
+  const lcm = (a, b) => (a * b) / ig(a, b);
+  const D = lcm(p.d, c.d);
+  let P = (p.n * D) / p.d, K = sgn * ((c.n * D) / c.d);
+  const g = ig(ig(P, K), D) || 1; P /= g; K /= g; const DD = D / g;
+  const ka = Math.abs(K), kt = ka === 1 ? rt(m) : ka + rt(m);
+  let num = '';
+  if (P !== 0) num = mi(P) + (K < 0 ? ' − ' : ' + ') + kt; else num = (K < 0 ? '−' : '') + kt;
+  return { v, h: DD === 1 ? num : fr(num, DD), r: null };
+}
+const dec4 = (v) => mi(dec(v, 4));
+const approxH = (v) => ' ≈ ' + dec4(v);
+
+const opSub = (r) => (rsg(r) >= 0 ? '| − ' + rH(r) : '| + ' + rH(rneg(r)));
+const opAdd = (r) => (rsg(r) >= 0 ? '| + ' + rH(r) : '| − ' + rH(rneg(r)));
+function pairH(sols, V) { return sols.map((s, i) => V + sub(i + 1) + ' = ' + s.h).join(',&nbsp;&nbsp; '); }
+function quadSolve(a, b, c, ctx) {
+  const V = ctx.v;
+  const normal = polyH([c, b, a], V) + ' = 0';
+  // Sonderfälle
+  if (rz(c) && rz(b)) {
+    ctx.eq(normal, 'a·' + V + '² = 0');
+    ctx.eq(V + ' = 0', 'eine Zahl, deren Quadrat 0 ist, ist 0');
+    return [{ v: 0, h: '0', r: R0 }];
+  }
+  if (rz(c)) {
+    ctx.sect('Ausklammern');
+    ctx.eq(normal, 'kein Absolutglied');
+    const lin = polyH([b, a], V);
+    ctx.eq(V + ' · (' + lin + ') = 0', V + ' ausklammern');
+    ctx.txt('Satz vom Nullprodukt: Ein Produkt ist 0, wenn ein Faktor 0 ist.');
+    ctx.eq(V + ' = 0 &nbsp;&nbsp;oder&nbsp;&nbsp; ' + lin + ' = 0', '');
+    const x2 = rdiv(rneg(b), a);
+    ctx.eq(polyH([R0, a], V) + ' = ' + rH(rneg(b)), opAdd(rneg(b), true));
+    if (!req(a, R1)) ctx.eq(V + ' = ' + rH(x2), '| : ' + rHp(a));
+    return [{ v: 0, h: '0', r: R0 }, { v: rf(x2), h: rH(x2), r: x2 }];
+  }
+  if (rz(b)) {
+    ctx.sect('Wurzel ziehen');
+    ctx.eq(normal, 'kein ' + V + '-Glied');
+    ctx.eq(polyH([R0, R0, a], V) + ' = ' + rH(rneg(c)), opSub(c));
+    const q = rdiv(rneg(c), a);
+    if (!req(a, R1)) ctx.eq(V + sup(2) + ' = ' + rH(q), '| : ' + rHp(a));
+    if (rsg(q) < 0) { ctx.txt('Ein Quadrat ist nie negativ, daher gibt es <b>keine reelle Lösung</b>.'); return []; }
+    ctx.eq(V + ' = ± ' + rt(rH(q)), 'Wurzel ziehen (beide Vorzeichen)');
+    const s = sqrtR(q);
+    if (s.m === 1) { ctx.eq(V + sub(1) + ' = ' + rH(s.c) + ',&nbsp;&nbsp; ' + V + sub(2) + ' = −' + rHp(s.c), ''); return [{ v: rf(s.c), h: rH(s.c) }, { v: -rf(s.c), h: '−' + rH(s.c) }]; }
+    const p = rootObj(R0, s.c, s.m, 1), m = rootObj(R0, s.c, s.m, -1);
+    ctx.eq(V + sub(1) + ' = ' + p.h + approxH(p.v) + ',&nbsp;&nbsp; ' + V + sub(2) + ' = ' + m.h + approxH(m.v), '');
+    return [p, m];
+  }
+  // allgemeine Form
+  if (ctx.opts.quad === 'pq') return quadPQ(a, b, c, ctx);
+  ctx.sect('Mitternachtsformel');
+  ctx.eq(normal, 'Normalform');
+  ctx.txt('a = ' + rH(a) + ',&nbsp;&nbsp; b = ' + rH(b) + ',&nbsp;&nbsp; c = ' + rH(c));
+  const q = (r) => (rsg(r) < 0 || !ri(r) ? '(' + rH(r) + ')' : rH(r));
+  const Dl = rsub(rmul(b, b), rmul(R(4), rmul(a, c)));
+  ctx.eq('Δ = b² − 4·a·c', 'Diskriminante');
+  ctx.eq('Δ = ' + q(b) + '² − 4·' + q(a) + '·' + q(c));
+  ctx.eq('Δ = ' + rH(Dl), '');
+  if (rsg(Dl) < 0) { ctx.txt('Δ &lt; 0 ⇒ die Gleichung hat <b>keine reelle Lösung</b>.'); return []; }
+  ctx.txt(rz(Dl) ? 'Δ = 0 ⇒ genau <b>eine</b> Lösung (doppelte Nullstelle).' : 'Δ &gt; 0 ⇒ <b>zwei</b> Lösungen.');
+  ctx.eq(V + sub('1,2') + ' = ' + fr('−b ± ' + rt('Δ'), '2·a'), 'Mitternachtsformel');
+  ctx.eq(V + sub('1,2') + ' = ' + fr('−' + q(b) + ' ± ' + rt(rH(Dl)), '2·' + q(a)));
+  const r2 = rdiv(Dl, rmul(R(4), rmul(a, a)));
+  const sq = sqrtR(Dl), p0 = rdiv(rneg(b), rmul(R(2), a));
+  const sr = sqrtR(r2);
+  if (rz(Dl)) {
+    ctx.eq(V + ' = ' + fr(rH(rneg(b)), rH(rmul(R(2), a))) + ' = ' + rH(p0), '');
+    return [{ v: rf(p0), h: rH(p0), r: p0 }];
+  }
+  const sqH = sq.m === 1 ? rH(sq.c) : radH(sq.c, sq.m);
+  ctx.eq(V + sub('1,2') + ' = ' + fr(rH(rneg(b)) + ' ± ' + sqH, rH(rmul(R(2), a))), sq.m === 1 && req(sq.c, R1) ? '' : '√Δ vereinfachen');
+  const s1 = rootObj(p0, sr.c, sr.m, 1), s2 = rootObj(p0, sr.c, sr.m, -1);
+  if (sr.m === 1) {
+    ctx.eq(V + sub(1) + ' = ' + fr(rH(rneg(b)) + ' + ' + rH(sq.c), rH(rmul(R(2), a))) + ' = ' + s1.h, '');
+    ctx.eq(V + sub(2) + ' = ' + fr(rH(rneg(b)) + ' − ' + rH(sq.c), rH(rmul(R(2), a))) + ' = ' + s2.h, '');
+  } else {
+    ctx.eq(V + sub(1) + ' = ' + s1.h + approxH(s1.v), '');
+    ctx.eq(V + sub(2) + ' = ' + s2.h + approxH(s2.v), '');
+  }
+  return [s1, s2];
+}
+function quadPQ(a, b, c, ctx) {
+  const V = ctx.v, q = (r) => (rsg(r) < 0 || !ri(r) ? '(' + rH(r) + ')' : rH(r));
+  ctx.sect('pq-Formel');
+  ctx.eq(polyH([c, b, a], V) + ' = 0', 'Normalform');
+  const p = rdiv(b, a), qq = rdiv(c, a);
+  if (!req(a, R1)) ctx.eq(polyH([qq, p, R1], V) + ' = 0', '| : ' + rHp(a));
+  ctx.txt('p = ' + rH(p) + ',&nbsp;&nbsp; q = ' + rH(qq));
+  ctx.eq(V + sub('1,2') + ' = ' + fr('−p', 2) + ' ± ' + rt('(' + fr('p', 2) + ')² − q'), 'pq-Formel');
+  ctx.eq(V + sub('1,2') + ' = ' + fr('−' + q(p), 2) + ' ± ' + rt('(' + fr(q(p), 2) + ')² − ' + q(qq)));
+  const half = rdiv(p, R(2)), D = rsub(rmul(half, half), qq), p0 = rneg(half);
+  ctx.eq('(p/2)² − q = ' + rH(D), 'Radikand (Diskriminante)');
+  if (rsg(D) < 0) { ctx.txt('Der Radikand ist negativ ⇒ <b>keine reelle Lösung</b>.'); return []; }
+  ctx.txt(rz(D) ? 'Radikand = 0 ⇒ genau <b>eine</b> Lösung.' : 'Radikand &gt; 0 ⇒ <b>zwei</b> Lösungen.');
+  if (rz(D)) { ctx.eq(V + ' = ' + rH(p0), ''); return [{ v: rf(p0), h: rH(p0), r: p0 }]; }
+  const sr = sqrtR(D);
+  ctx.eq(V + sub('1,2') + ' = ' + rH(p0) + ' ± ' + (sr.m === 1 ? rH(sr.c) : radH(sr.c, sr.m)), '');
+  const s1 = rootObj(p0, sr.c, sr.m, 1), s2 = rootObj(p0, sr.c, sr.m, -1);
+  ctx.eq(V + sub(1) + ' = ' + s1.h + (sr.m === 1 ? '' : approxH(s1.v)), '');
+  ctx.eq(V + sub(2) + ' = ' + s2.h + (sr.m === 1 ? '' : approxH(s2.v)), '');
+  return [s1, s2];
+}
+
+/* ===== Polynomdivision (Tabelle) ===== */
+function gridLine(P, top, V, W, skipLead) {
+  let line = '', firstDone = false;
+  for (let k = top; k >= 0; k--) {
+    const c = P[k] || R0; let cell = '';
+    if (!rz(c) && !(skipLead && k === top)) {
+      const a = rabs(c), body = k === 0 ? String(a.n) : (a.n === 1 ? '' : String(a.n)) + V + (k > 1 ? supT(k) : '');
+      cell = (c.n < 0 ? '−' : firstDone ? '+' : '') + (c.n < 0 || firstDone ? ' ' : '') + body;
+      firstDone = true;
+    }
+    line += cell.padStart(W, ' ');
+  }
+  return line;
+}
+function divTable(P, B, V) {
+  const [Q] = pdivmod(P, B), top = P.length - 1, W = 7, lines = [], gut = '  ';
+  lines.push('(' + strip(polyH(P, V)) + ') : (' + strip(polyH(B, V)) + ') = ' + strip(polyH(Q, V)));
+  lines.push(gut + gridLine(P, top, V, W));
+  let r = P.slice();
+  while (pdeg(r) >= pdeg(B)) {
+    const d = r.length - B.length, c = rdiv(r[r.length - 1], B[B.length - 1]), prod = pshift(pscale(B, c), d);
+    lines.push('−' + ' ' + gridLine(prod, top, V, W).slice(0, 0) + gridLine(prod, top, V, W));
+    lines.push(gut + '─'.repeat(W * (top + 1)));
+    r = ptrim(psub(r, prod));
+    lines.push(gut + (pdeg(r) < 0 ? '0'.padStart(W * (top + 1), ' ') : gridLine(r, pdeg(r), V, W).padStart(W * (top + 1), ' ')));
+  }
+  return lines.join('\n');
+}
+
+/* ===== Polynom = 0 ===== */
+function lcmInt(a, b) { return (a * b) / ig(a, b); }
+function toIntPoly(P) {
+  let L = 1; P.forEach((c) => { L = lcmInt(L, c.d); });
+  let Q = P.map((c) => rmul(c, R(L)));
+  let g = 0; Q.forEach((c) => { g = ig(g, c.n); });
+  if (g > 1) Q = Q.map((c) => rdiv(c, R(g)));
+  return { Q, mult: L / g };
+}
+function divisors(n) { n = Math.abs(n); const d = []; for (let i = 1; i * i <= n; i++) if (n % i === 0) { d.push(i); if (i * i !== n) d.push(n / i); } return d.sort((a, b) => a - b); }
+function findRationalRoot(P, ctx, tries) {
+  const a0 = Math.abs(P[0].n), an = Math.abs(P[P.length - 1].n);
+  if (a0 > 5e6 || an > 5e6) return null;
+  const cand = [];
+  divisors(a0).forEach((p) => divisors(an).forEach((q) => { if (ig(p, q) === 1) { cand.push(R(p, q)); cand.push(R(-p, q)); } }));
+  cand.sort((x, y) => Math.abs(rf(x)) - Math.abs(rf(y)) || rf(y) - rf(x));
+  let shown = 0;
+  for (const c of cand) {
+    const v = pevalR(P, c);
+    if (rz(v)) { tries.push(rH(c) + ': P(' + rH(c) + ') = 0 ✓'); return c; }
+    if (shown < 3) { tries.push(rH(c) + ': P(' + rH(c) + ') = ' + rH(v) + ' ≠ 0'); shown++; }
+  }
+  return null;
+}
+function realRootsNumeric(P) {
+  const f = (x) => peval(P, x);
+  let bound = 1; const lc = Math.abs(rf(P[P.length - 1]));
+  P.slice(0, -1).forEach((c) => { bound = Math.max(bound, 1 + Math.abs(rf(c)) / lc); });
+  const out = []; const N = 20000;
+  let x0 = -bound, y0 = f(x0);
+  for (let i = 1; i <= N; i++) {
+    const x1 = -bound + (2 * bound * i) / N, y1 = f(x1);
+    if (y0 === 0) out.push(x0);
+    else if (y0 * y1 < 0) { let a = x0, b = x1, fa = y0; for (let k = 0; k < 80; k++) { const m = (a + b) / 2, fm = f(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } out.push((a + b) / 2); }
+    x0 = x1; y0 = y1;
+  }
+  // Berührstellen (doppelte Nullstellen) über die Ableitung
+  const dP = pder(P);
+  if (dP.length > 1) {
+    const g = pgcd(P, dP);
+    if (pdeg(g) > 0) realRootsNumeric(g).forEach((r) => { if (!out.some((o) => Math.abs(o - r) < 1e-6)) out.push(r); });
+  }
+  return out.sort((a, b) => a - b);
+}
+function solvePolyZero(P, ctx, depth = 0) {
+  P = ptrim(P); const V = ctx.v, deg = pdeg(P);
+  if (deg < 0) { ctx.all = true; return []; }
+  if (deg === 0) return [];
+  if (deg === 1) {
+    const x = rdiv(rneg(P[0]), P[1]);
+    if (depth > 0) ctx.eq(polyH(P, V) + ' = 0 &nbsp;⇒&nbsp; ' + V + ' = ' + rH(x), '');
+    return [{ v: rf(x), h: rH(x), r: x }];
+  }
+  if (deg >= 2 && P.some((c) => !ri(c))) {
+    let L = 1; P.forEach((c) => { L = lcmInt(L, c.d); });
+    const Q = P.map((c) => rmul(c, R(L)));
+    ctx.eq(polyH(Q, V) + ' = 0', '| · ' + L + ' (Brüche beseitigen)');
+    return solvePolyZero(Q, ctx, depth);
+  }
+  if (deg === 2) return quadSolve(P[2], P[1], P[0], ctx);
+  // Faktor x^k
+  let k = 0; while (rz(P[k])) k++;
+  if (k > 0) {
+    const Q = P.slice(k);
+    if (Q.length === 1) { ctx.eq(V + (k > 1 ? sup(k) : '') + ' = 0', '| : ' + rH(Q[0])); ctx.eq(V + ' = 0', k > 1 ? k + '. Wurzel aus 0' : ''); return [{ v: 0, h: '0', r: R0 }]; }
+    ctx.sect(V + (k > 1 ? sup(k) : '') + ' ausklammern');
+    ctx.eq(V + (k > 1 ? sup(k) : '') + ' · (' + polyH(Q, V) + ') = 0', 'kein Absolutglied');
+    ctx.txt('Satz vom Nullprodukt: ' + V + (k > 1 ? sup(k) : '') + ' = 0 &nbsp;oder&nbsp; ' + polyH(Q, V) + ' = 0');
+    ctx.eq(V + ' = 0', (k > 1 ? V + sup(k) + ' = 0' : ''));
+    return [{ v: 0, h: '0', r: R0 }].concat(solvePolyZero(Q, ctx, depth + 1));
+  }
+  // Substitution z = x^m
+  let m = 0; P.forEach((c, i) => { if (!rz(c)) m = ig(m, i); });
+  if (m >= 2) {
+    if (deg / m === 1) {
+      // x^m = c
+      const cc = rdiv(rneg(P[0]), P[m]);
+      ctx.sect('Potenzgleichung');
+      ctx.eq(V + sup(m) + ' = ' + rH(cc), 'nach ' + V + sup(m) + ' umstellen');
+      return rootsOfPower(cc, m, ctx);
+    }
+    ctx.sect('Substitution');
+    const zq = [];
+    for (let i = 0; i <= deg / m; i++) zq.push(P[i * m]);
+    ctx.txt('Es kommen nur die Potenzen ' + [...Array(deg / m + 1).keys()].reverse().filter((i) => !rz(P[i * m])).map((i) => (i === 0 ? '1' : V + (i * m > 1 ? sup(i * m) : ''))).join(', ') + ' vor. Substitution: <b>z = ' + V + sup(m) + '</b>');
+    ctx.eq(polyH(zq, 'z') + ' = 0', 'in z umgeschrieben');
+    const sub2 = Object.assign({}, ctx, { v: 'z', steps: ctx.steps });
+    const zs = solvePolyZero(zq, sub2, depth + 1);
+    ctx.sect('Rücksubstitution');
+    let out = [];
+    zs.forEach((z, i) => { ctx.eq('z' + sub(i + 1) + ' = ' + z.h + (z.r ? '' : approxH(z.v)) + ' &nbsp;⇒&nbsp; ' + V + sup(m) + ' = ' + z.h, ''); out = out.concat(rootsOfPower(z.r || null, m, ctx, z)); });
+    return out;
+  }
+  // rationale Nullstelle
+  const { Q: IP, mult } = toIntPoly(P);
+  ctx.sect('Nullstelle durch Probieren');
+  if (mult !== 1 || !req(IP[IP.length - 1], P[P.length - 1])) ctx.eq(polyH(IP, V) + ' = 0', 'auf ganze Koeffizienten gebracht');
+  const tries = [];
+  const r0 = findRationalRoot(IP, ctx, tries);
+  ctx.txt('Mögliche Nullstellen sind Teiler des Absolutglieds geteilt durch Teiler des Leitkoeffizienten:<br>' + tries.map((t) => V + ' = ' + t).join('<br>'));
+  if (r0 === null) {
+    ctx.txt('Es gibt keine rationale Nullstelle. Dann hilft nur ein Näherungsverfahren (z. B. Newton). Näherungswerte:');
+    const rs = realRootsNumeric(P);
+    if (!rs.length) { ctx.txt('Es gibt <b>keine reelle Nullstelle</b>.'); return []; }
+    ctx.approx = true;
+    return rs.map((v) => ({ v, h: dec4(v), approx: true }));
+  }
+  const B = r0.d === 1 ? [rneg(r0), R1] : [R(-r0.n), R(r0.d)];
+  ctx.txt('<b>' + V + sub(1) + ' = ' + rH(r0) + '</b> ist eine Nullstelle. Polynomdivision durch (' + polyH(B, V) + '):');
+  ctx.pre(divTable(IP, B, V));
+  const [Qd] = pdivmod(IP, B);
+  ctx.eq('(' + polyH(B, V) + ')·(' + polyH(Qd, V) + ') = 0', 'Satz vom Nullprodukt');
+  ctx.eq(polyH(Qd, V) + ' = 0', 'restlicher Faktor');
+  const rest = solvePolyZero(Qd, ctx, depth + 1);
+  return [{ v: rf(r0), h: rH(r0), r: r0 }].concat(rest);
+}
+/* x^m = c */
+function rootsOfPower(c, m, ctx, zsol) {
+  const V = ctx.v, cv = c ? rf(c) : zsol.v;
+  const even = m % 2 === 0;
+  if (even && cv < 0) { ctx.txt('Eine gerade Potenz ist nie negativ ⇒ für dieses z gibt es <b>keine Lösung</b>.'); return []; }
+  if (cv === 0 || (c && rz(c))) { ctx.eq(V + ' = 0', ''); return [{ v: 0, h: '0', r: R0 }]; }
+  const rad = (inner) => rt(inner, m === 2 ? '' : m);
+  if (c) {
+    const e = nrootR(rabs(c), m);
+    if (e) {
+      if (even) { ctx.eq(V + ' = ± ' + rH(e), m + '. Wurzel ziehen (beide Vorzeichen)'); return [{ v: rf(e), h: rH(e) }, { v: -rf(e), h: '−' + rH(e) }]; }
+      const s = c.n < 0 ? rneg(e) : e; ctx.eq(V + ' = ' + rH(s), m + '. Wurzel ziehen'); return [{ v: rf(s), h: rH(s) }];
+    }
+    if (m === 2) {
+      const s = sqrtR(c), p = rootObj(R0, s.c, s.m, 1), n = rootObj(R0, s.c, s.m, -1);
+      ctx.eq(V + ' = ± ' + p.h + approxH(p.v), 'Wurzel ziehen (beide Vorzeichen)'); return [p, n];
+    }
+  }
+  const hh = c ? rH(rabs(c)) : zsol.h;
+  const val = Math.pow(Math.abs(cv), 1 / m);
+  if (even) { ctx.eq(V + ' = ± ' + rad(hh) + approxH(val), m + '. Wurzel ziehen (beide Vorzeichen)'); return [{ v: val, h: rad(hh) }, { v: -val, h: '−' + rad(hh) }]; }
+  const sg = cv < 0 ? -1 : 1;
+  ctx.eq(V + ' = ' + (sg < 0 ? '−' : '') + rad(hh) + approxH(sg * val), m + '. Wurzel ziehen');
+  return [{ v: sg * val, h: (sg < 0 ? '−' : '') + rad(hh) }];
+}
+
+/* ===== Gleichung = Gleichung: Verteiler ===== */
+const isZeroAst = (n) => n.t === 'num' && n.v === 0;
+const hasVarAst = (n) => hasVar(n, 0);
+function flattenProd(n, out) { if (n.t === 'mul') { flattenProd(n.a, out); flattenProd(n.b, out); } else out.push(n); return out; }
+function denomPolys(n, out) {
+  if (n.t === 'div') { const p = a2p(n.b, 0); if (p && pdeg(p) > 0) out.push(p); }
+  if (n.t === 'pow' && n.b.t === 'num' && n.b.v < 0) { const p = a2p(n.a, 0); if (p && pdeg(p) > 0) out.push(p); }
+  if (n.a) denomPolys(n.a, out);
+  if (n.b && typeof n.b === 'object') denomPolys(n.b, out);
+  return out;
+}
+const silent = (ctx) => Object.assign({}, ctx, { steps: [], eq() {}, txt() {}, sect() {}, pre() {}, res() {} });
+const plcm = (A, B) => { const g = pgcd(A, B); return pmul(A, pdivmod(B, g)[0]); };
+const setH = (sols) => (sols.length ? '{ ' + sols.map((s) => s.h).join(' ; ') + ' }' : '{ }');
+
+function sameCandidates(sols, v) { return sols.some((s) => Math.abs(s.v - v) < 1e-7 * Math.max(1, Math.abs(v))); }
+
+/* Polynomgleichung  Lp = Rp */
+function solvePolyEq(Lp, Rp, ctx) {
+  const V = ctx.v, D = psub(Lp, Rp), deg = pdeg(D);
+  if (deg < 0) { ctx.txt('Beide Seiten sind gleich ⇒ die Gleichung ist für <b>jede</b> Zahl wahr.'); ctx.all = true; return []; }
+  if (deg === 0) { ctx.txt('Es bleibt ein Widerspruch (' + rH(D[0]) + ' = 0) ⇒ die Gleichung hat <b>keine Lösung</b>.'); return []; }
+  if (deg === 1) {
+    const l1 = Lp[1] || R0, l0 = Lp[0] || R0, r1 = Rp[1] || R0, r0 = Rp[0] || R0;
+    let cl1 = l1, cl0 = l0, cr0 = r0;
+    if (!rz(r1)) { cl1 = rsub(l1, r1); ctx.eq(polyH([l0, cl1], V) + ' = ' + rH(r0), r1.n > 0 ? '| − ' + (req(r1, R1) ? V : rH(r1) + V) : '| + ' + (req(r1, R(-1)) ? V : rH(rabs(r1)) + V)); }
+    if (!rz(cl0)) { cr0 = rsub(r0, l0); ctx.eq(polyH([R0, cl1], V) + ' = ' + rH(cr0), opSub(cl0)); }
+    const x = rdiv(cr0, cl1);
+    if (!req(cl1, R1)) ctx.eq(V + ' = ' + rH(x), '| : ' + rHp(cl1));
+    return [{ v: rf(x), h: rH(x), r: x }];
+  }
+  if (!pIsZero(Rp)) ctx.eq(polyH(D, V) + ' = 0', pdeg(Rp) === 0 ? opSub(Rp[0]) : '| − (' + polyH(Rp, V) + ')');
+  return solvePolyZero(D, ctx);
+}
+
+function solveRat(L, R, LR, RR, ctx) {
+  const V = ctx.v, denoms = denomPolys(L, []).concat(denomPolys(R, []));
+  if (!denoms.length) {
+    const nl = polyH(LR.N, V), nr = polyH(RR.N, V);
+    if (strip(nl) !== strip(ah(L)) || strip(nr) !== strip(ah(R))) ctx.eq(nl + ' = ' + nr, 'Klammern auflösen, Terme zusammenfassen');
+    return solvePolyEq(LR.N, RR.N, ctx);
+  }
+  // Definitionsmenge
+  ctx.sect('Definitionsmenge');
+  let excl = [];
+  const seenD = new Set();
+  denoms.filter((d) => { const k = d.map((c) => c.n + '/' + c.d).join(','); if (seenD.has(k)) return false; seenD.add(k); return true; }).forEach((d) => { const dd2 = ptrim(d); solvePolyZero(dd2, silent(ctx)).forEach((s) => { if (!sameCandidates(excl, s.v)) excl.push(s); }); });
+  excl = listOrdered(excl);
+  ctx.txt('Der Nenner darf nicht 0 sein: ' + denoms.filter((d, i) => denoms.findIndex((e) => e.map((c) => c.n + '/' + c.d).join() === d.map((c) => c.n + '/' + c.d).join()) === i).map((d) => polyH(d, V) + ' ≠ 0').join(', ') + '<br>' + (excl.length ? 'D = ℝ \\ ' + setH(excl) : 'D = ℝ'));
+  ctx.sect('Mit dem Hauptnenner multiplizieren');
+  let HN = [R1]; [LR.D, RR.D].forEach((d) => { HN = plcm(HN, d); });
+  const Ln = pmul(LR.N, pdivmod(HN, LR.D)[0]), Rn = pmul(RR.N, pdivmod(HN, RR.D)[0]);
+  ctx.txt('Hauptnenner: ' + polyH(HN, V));
+  ctx.eq(polyH(Ln, V) + ' = ' + polyH(Rn, V), '| · (' + polyH(HN, V) + ')');
+  let sols = solvePolyEq(Ln, Rn, ctx);
+  const keep = [];
+  sols.forEach((s) => { if (sameCandidates(excl, s.v)) ctx.txt(V + ' = ' + s.h + ' liegt nicht in der Definitionsmenge (Nenner = 0) ⇒ <b>keine Lösung</b>.'); else keep.push(s); });
+  return keep;
+}
+
+function solveProduct(L, ctx) {
+  const fs = flattenProd(L, []).filter(hasVarAst);
+  const V = ctx.v;
+  ctx.sect('Satz vom Nullprodukt');
+  ctx.txt('Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist. Jeden Faktor einzeln 0 setzen:');
+  let all = [];
+  fs.forEach((F, i) => {
+    ctx.eq(ah(F) + ' = 0', (i + 1) + '. Faktor');
+    const sub2 = solveEq(F, AN(0), ctx, 1);
+    if (!sub2.length && !ctx.all) ctx.txt('Dieser Faktor liefert keine Lösung.');
+    all = all.concat(sub2);
+  });
+  return all;
+}
+
+function solveEq(L, R, ctx, depth = 0) {
+  if (depth > 6) err('Die Gleichung ist zu verschachtelt für den Rechenweg.');
+  // Nullprodukt, wenn eine Seite 0 und die andere ein Produkt ist
+  if (isZeroAst(R) || isZeroAst(L)) {
+    const P = isZeroAst(R) ? L : R;
+    const fs = flattenProd(P, []);
+    if (fs.length >= 2 && fs.filter(hasVarAst).length >= 2) return solveProduct(P, ctx);
+  }
+  const LR = a2r(L, 0), RR = a2r(R, 0);
+  if (LR && RR) return solveRat(L, R, LR, RR, ctx);
+  if (typeof solveGeneral === 'function') return solveGeneral(L, R, ctx, depth);
+  err('Diese Gleichung kann der Rechenweg noch nicht lösen.');
+}
+
+/* ===== Probe und Ergebnis ===== */
+function finish(sols, L, R, ctx, original) {
+  if (ctx.opts.angle === 'deg' && typeof degWrap === 'function') { L = degWrap(L); R = degWrap(R); }
+  const f = compileAst(AB('sub', L, R)), fl = compileAst(L), fr2 = compileAst(R);
+  const good = [], bad = [];
+  listOrdered(sols).forEach((s) => {
+    if (s.approx) { good.push(s); return; }
+    const y = f(s.v), sc = Math.max(1, Math.abs(fl(s.v)), Math.abs(fr2(s.v)));
+    if (Number.isFinite(y) && Math.abs(y) <= 1e-7 * sc) good.push(s); else bad.push(s);
+  });
+  bad.forEach((s) => ctx.txt('Probe: ' + ctx.v + ' = ' + s.h + ' erfüllt die Gleichung <b>nicht</b> (Scheinlösung) ⇒ verwerfen.'));
+  const V = ctx.v;
+  if (good.length && !good.every((s) => s.noProbe)) {
+    ctx.sect('Probe');
+    good.slice(0, 6).forEach((s) => {
+      if (s.noProbe) return;
+      const a = fl(s.v), b = fr2(s.v);
+      ctx.eq(V + ' = ' + (s.approx ? dec4(s.v) : s.h) + ' : &nbsp;linke Seite ' + dec4(a) + ', rechte Seite ' + dec4(b) + ' ✓', '');
+    });
+  }
+  ctx.sect('Ergebnis');
+  if (ctx.all && !good.length) ctx.res('Die Gleichung gilt für <b>alle</b> reellen Zahlen: L = ℝ');
+  else if (!good.length) ctx.res('Die Gleichung hat <b>keine reelle Lösung</b>: L = { }');
+  else {
+    ctx.res('L = ' + setH(good) + (good.some((s) => !s.approx && !Number.isInteger(s.v)) ? '<br><span class="dim">' + good.map((s, i) => (Number.isInteger(s.v) ? '' : V + sub(i + 1) + approxH(s.v))).filter(Boolean).join(',&nbsp;&nbsp; ') + '</span>' : ''));
+  }
+  return good;
+}
+
+/* Hauptfunktion: Text -> Schritte */
+function parseEquationText(src, ctx0) {
+  let s = String(src).trim().replace(/≤|≥|<=|>=/g, '') ;
+  const parts = s.split(/=/);
+  if (parts.length > 2) err('Nur ein „=“ ist erlaubt.');
+  return parts.map((p) => p.trim());
+}
+function pickVar(text) {
+  const t = text.replace(/\b(sin|cos|tan|ln|lg|log|exp|sqrt|abs|arcsin|arccos|arctan|pi|e)\b/gi, '').replace(/π/g, '');
+  const m = t.match(/[A-Za-z]/g) || [];
+  if (m.includes('x')) return 'x';
+  if (m.includes('t')) return 't';
+  if (m.includes('z')) return 'z';
+  if (m.includes('y')) return 'y';
+  return m[0] || 'x';
+}
+function solveText(src, opts = {}, scope) {
+  const parts = parseEquationText(src);
+  if (parts.length < 2 || !parts[0] || !parts[1]) err('Bitte eine Gleichung mit „=“ eingeben, z. B. x² − 3x = 4.');
+  const V = opts.v || pickVar(parts.join(' '));
+  const ctx = mkCtx(Object.assign({}, opts, { v: V }));
+  const pctx = { scope: scope || new Map(), missing: new Set() };
+  const L = simplify0(parseFnAst(parts[0], pctx, [V])), R = simplify0(parseFnAst(parts[1], pctx, [V]));
+  if (pctx.missing.size) err('Unbekannter Parameter: ' + [...pctx.missing].join(', ') + '. Bitte vorher einen Wert festlegen.');
+  return solveAst(L, R, ctx, V);
+}
+function solveAst(L, R, ctx, V) {
+  if (!ctx.v || ctx.v !== V) ctx.v = V;
+  ctx.sect('Gleichung');
+  ctx.eq(ah(L) + ' = ' + ah(R), 'Aufgabe');
+  const sols = solveEq(L, R, ctx);
+  const good = finish(sols, L, R, ctx);
+  return { steps: ctx.steps, sols: good, all: !!ctx.all, v: V };
+}
+const simplify0 = (n) => n;
+
+/* ===== Allgemeine Gleichungen: Umkehren, Substitution, Wurzel, Betrag, Trigonometrie ===== */
+const PI = Math.PI;
+const mkR = R;
+function mapAst(n, f) {
+  const r = f(n); if (r !== undefined) return r;
+  switch (n.t) {
+    case 'num': case 'var': case 'par': return n;
+    case 'neg': return ANEG(mapAst(n.a, f));
+    case 'fn': return AF(n.n, mapAst(n.a, f));
+    default: return AB(n.t, mapAst(n.a, f), mapAst(n.b, f));
+  }
+}
+function countVar(n, i) {
+  switch (n.t) {
+    case 'var': return n.i === i ? 1 : 0;
+    case 'num': case 'par': return 0;
+    case 'neg': case 'fn': return countVar(n.a, i);
+    default: return countVar(n.a, i) + countVar(n.b, i);
+  }
+}
+function evalC(n, ov) { try { return compileAst(n, ov)(0, 0); } catch (e) { return NaN; } }
+let curDeg = false;
+function tidy(n) {
+  if (!hasVar(n, 0) && countPar(n, 'k') > 0) {
+    const a0 = evalC(n, { k: 0 }), b = evalC(n, { k: 1 }) - a0;
+    if (!Number.isFinite(a0) || !Number.isFinite(b)) return n;
+    const Bk = AB('mul', AN(b, angleH(b, curDeg)), kPar);
+    return Math.abs(a0) < 1e-12 ? Bk : AB('add', AN(a0, angleH(a0, curDeg)), Bk);
+  }
+  if (hasVar(n, 0)) return n;
+  const v = evalC(n);
+  if (!Number.isFinite(v)) return n;
+  const r = toR(v);
+  if (r && r.d <= 1000) return AN(v);
+  return simp(n);
+}
+const num0 = (v, h) => AN(v, h);
+function degWrap(n) {
+  return mapAst(n, (m) => {
+    if (m.t === 'fn' && ['sin', 'cos', 'tan'].includes(m.n)) return AF(m.n, AB('mul', degWrap(m.a), AN(PI / 180)));
+    if (m.t === 'fn' && ['asin', 'acos', 'atan'].includes(m.n)) return AB('mul', AF(m.n, degWrap(m.a)), AN(180 / PI));
+    return undefined;
+  });
+}
+function angleH(v, deg) {
+  // v in Rad (oder Grad), als Vielfaches von π (oder Grad) schreiben
+  if (deg) { const r = toR(Math.round(v * 1e6) / 1e6); return r ? (rH(r) + '°') : dec4(v) + '°'; }
+  if (Math.abs(v) < 1e-12) return '0';
+  const r = toR(v / PI);
+  if (r && r.d <= 24 && Math.abs(rf(r) * PI - v) < 1e-9) {
+    const a = rabs(r), s = r.n < 0 ? '−' : '';
+    if (a.d === 1) return s + (a.n === 1 ? 'π' : a.n + 'π');
+    return s + fr((a.n === 1 ? '' : a.n) + 'π', a.d);
+  }
+  return dec4(v);
+}
+const kPar = AP('k', 0);
+const exactAngle = (r, deg) => { const a = angleH(r, deg); return a; };
+
+function solveGeneral(L, R, ctx, depth) {
+  curDeg = ctx.opts.angle === 'deg';
+  const V = ctx.v, nL = countVar(L, 0), nR = countVar(R, 0);
+  // x kommt genau einmal vor: Umkehroperationen
+  if (nL + nR === 1) {
+    if (nR === 1) { const t = L; L = R; R = t; ctx.eq(ah(L) + ' = ' + ah(R), 'Seiten tauschen (x links)'); }
+    ctx.sect('Gleichung nach ' + V + ' umstellen');
+    return expandFamilies(peelRec(L, R, ctx, depth), ctx);
+  }
+  let r;
+  if ((r = trigSame(L, R, ctx, depth))) return r;
+  if ((r = logCombine(L, R, ctx, depth))) return r;
+  if ((r = substAtom(L, R, ctx, depth))) return r;
+  if ((r = sqrtEq(L, R, ctx, depth))) return r;
+  if ((r = absEq(L, R, ctx, depth))) return r;
+  return numericFallback(L, R, ctx);
+}
+
+/* ----- Umkehroperationen ----- */
+function branch(title, ctx, f) { ctx.txt('<b>' + title + '</b>'); return f(); }
+function peelRec(L, R, ctx, depth) {
+  const V = ctx.v;
+  R = tidy(R);
+  if (L.t === 'var') {
+    const hasK = countPar(R, 'k') > 0;
+    if (hasK) return [{ fam: R, h: ah(R) }];
+    const v = evalC(R);
+    if (!Number.isFinite(v)) return [];
+    const r = toR(v);
+    return [{ v, h: r && r.d <= 1000 ? rH(r) : ah(R), r: r && r.d <= 1000 ? r : null }];
+  }
+  const show = (l, rr, why) => ctx.eq(ah(l) + ' = ' + ah(rr), why);
+  const vB = (n) => hasVar(n, 0);
+  switch (L.t) {
+    case 'add': {
+      if (vB(L.a)) { const B = tidy(L.b); const nr = AB('sub', R, B); const rr = tidy(nr); show(L.a, rr, opSubA(B)); return peelRec(L.a, rr, ctx, depth); }
+      const A = tidy(L.a); const rr = tidy(AB('sub', R, A)); show(L.b, rr, opSubA(A)); return peelRec(L.b, rr, ctx, depth);
+    }
+    case 'sub': {
+      if (vB(L.a)) { const B = tidy(L.b); const rr = tidy(AB('add', R, B)); show(L.a, rr, opAddA(B)); return peelRec(L.a, rr, ctx, depth); }
+      const A = tidy(L.a); const m1 = tidy(AB('sub', R, A)); show(ANEG(L.b), m1, opSubA(A));
+      const rr = tidy(ANEG(m1)); show(L.b, rr, '| · (−1)'); return peelRec(L.b, rr, ctx, depth);
+    }
+    case 'neg': { const rr = tidy(ANEG(R)); show(L.a, rr, '| · (−1)'); return peelRec(L.a, rr, ctx, depth); }
+    case 'mul': {
+      const xa = vB(L.a), F = xa ? L.b : L.a, X = xa ? L.a : L.b, Ft = tidy(F);
+      if (!hasVar(Ft, 0) && Math.abs(evalC(Ft)) < 1e-14 && Number.isFinite(evalC(Ft))) {
+        ctx.txt('Der Faktor ' + ah(Ft) + ' ist 0, daher ist die linke Seite immer 0.'); return Math.abs(evalC(R)) < 1e-12 ? ((ctx.all = true), []) : [];
+      }
+      const rr = tidy(AB('div', R, Ft)); show(X, rr, '| : ' + ah(Ft, 4)); return peelRec(X, rr, ctx, depth);
+    }
+    case 'div': {
+      if (vB(L.a)) { const B = tidy(L.b); const rr = tidy(AB('mul', R, B)); show(L.a, rr, '| · ' + ah(B, 4)); return peelRec(L.a, rr, ctx, depth); }
+      const A = tidy(L.a), Rv = evalC(R);
+      show(A, tidy(AB('mul', R, L.b)), '| · ' + ah(L.b, 4)).valueOf;
+      if (Math.abs(Rv) < 1e-14) { ctx.txt('Ein Bruch mit Zähler ≠ 0 kann nicht 0 sein ⇒ <b>keine Lösung</b>.'); return []; }
+      const rr = tidy(AB('div', A, R)); show(L.b, rr, '| : ' + ah(R, 4)); return peelRec(L.b, rr, ctx, depth);
+    }
+    case 'pow': return peelPow(L, R, ctx, depth);
+    case 'fn': return peelFn(L, R, ctx, depth);
+    default: err('Unerwarteter Term im Rechenweg.');
+  }
+  return [];
+}
+function countPar(n, name) {
+  switch (n.t) {
+    case 'par': return n.n === name ? 1 : 0;
+    case 'num': case 'var': return 0;
+    case 'neg': case 'fn': return countPar(n.a, name);
+    default: return countPar(n.a, name) + countPar(n.b, name);
+  }
+}
+const opSubA = (B) => { const v = evalC(B); return v < 0 ? '| + ' + ah(tidy(ANEG(B)), 1) : '| − ' + ah(B, 2); };
+const opAddA = (B) => { const v = evalC(B); return v < 0 ? '| − ' + ah(tidy(ANEG(B)), 1) : '| + ' + ah(B, 2); };
+
+function peelPow(L, R, ctx, depth) {
+  const V = ctx.v, show = (l, rr, why) => ctx.eq(ah(l) + ' = ' + ah(rr), why);
+  const xb = hasVar(L.a, 0), xe = hasVar(L.b, 0);
+  if (xb && xe) err('x steht in Basis und Exponent. Das lässt sich nicht mit Umkehroperationen lösen.');
+  const Rv = evalC(R);
+  if (xb) {
+    const c = L.b.t === 'num' ? L.b.v : evalC(L.b);
+    if (c === 0.5) { // Wurzel
+      if (Rv < 0) { ctx.txt('Eine Wurzel ist nie negativ ⇒ <b>keine Lösung</b>.'); return []; }
+      const rr = tidy(AB('pow', R, AN(2))); show(L.a, rr, '| quadrieren (Probe nötig)'); return peelRec(L.a, rr, ctx, depth);
+    }
+    if (Number.isInteger(c) && c > 0) {
+      const even = c % 2 === 0;
+      if (even && Rv < 0) { ctx.txt('Eine gerade Potenz ist nie negativ ⇒ <b>keine Lösung</b>.'); return []; }
+      if (Math.abs(Rv) < 1e-14) { const z = AN(0); show(L.a, z, c + '. Wurzel ziehen'); return peelRec(L.a, z, ctx, depth); }
+      const root = (sg) => { const rr = tidy(sg * Math.pow(Math.abs(Rv), 1 / c) === undefined ? R : (nrootR(toR(Math.abs(Rv)) || R0, c) ? AN(sg * rf(nrootR(toR(Math.abs(Rv)) || R0, c))) : AB('mul', AN(sg), AB('pow', tidy(sg < 0 && !even ? ANEG(R) : R), AN(1 / c))))); return rr; };
+      if (even) {
+        const rp = rootAst(R, c, 1), rm = rootAst(R, c, -1);
+        ctx.eq(ah(L.a) + ' = ± ' + ah(rp), c + '. Wurzel ziehen (beide Vorzeichen)');
+        let out = [];
+        ctx.txt('<b>Fall 1:</b> ' + ah(L.a) + ' = ' + ah(rp)); out = out.concat(peelRec(L.a, rp, ctx, depth));
+        ctx.txt('<b>Fall 2:</b> ' + ah(L.a) + ' = ' + ah(rm)); out = out.concat(peelRec(L.a, rm, ctx, depth));
+        return out;
+      }
+      const rr = rootAst(R, c, Rv < 0 ? -1 : 1, true); show(L.a, rr, c + '. Wurzel ziehen'); return peelRec(L.a, rr, ctx, depth);
+    }
+    if (Number.isInteger(c) && c < 0) {
+      if (Math.abs(Rv) < 1e-14) { ctx.txt('Ein Bruch kann nicht 0 sein ⇒ <b>keine Lösung</b>.'); return []; }
+      const rr = tidy(AB('div', AN(1), R)); ctx.eq(ah(AB('pow', L.a, AN(-c))) + ' = ' + ah(rr), 'Kehrwert bilden');
+      return peelRec(AB('pow', L.a, AN(-c)), rr, ctx, depth);
+    }
+    // gebrochene Hochzahl
+    if (Rv < 0) { ctx.txt('Die Potenz ist nie negativ ⇒ <b>keine Lösung</b>.'); return []; }
+    const rr = tidy(AB('pow', R, AN(1 / c))); show(L.a, rr, 'mit ' + ah(tidy(AN(1 / c)), 4) + ' potenzieren'); return peelRec(L.a, rr, ctx, depth);
+  }
+  // Exponent enthält x:  a^E = R
+  const a = L.a, av = evalC(a);
+  if (!(av > 0) || av === 1) err('Die Basis muss positiv und ungleich 1 sein.');
+  if (!(Rv > 0)) { ctx.txt('Eine Potenz mit positiver Basis ist immer positiv ⇒ <b>keine Lösung</b> (' + ah(R) + ' ≤ 0).'); return []; }
+  const isE = a.t === 'num' && a.s === 'e';
+  // gleiche Basis?
+  const ratio = Math.log(Rv) / Math.log(av), kk = toR(ratio);
+  if (kk && kk.d <= 12 && Math.abs(Math.pow(av, rf(kk)) - Rv) < 1e-9 * Math.max(1, Rv)) {
+    const base = ah(a, 5);
+    ctx.eq(base + sup(ah(L.b, 0)) + ' = ' + base + sup(rH(kk)), R.t === 'num' && !R.s ? ah(R) + ' = ' + base + sup(rH(kk)) + ' schreiben' : '');
+    const rr = AN(rf(kk)); ctx.eq(ah(L.b) + ' = ' + rH(kk), 'Exponenten vergleichen'); return peelRec(L.b, rr, ctx, depth);
+  }
+  if (isE) { const rr = tidy(AF('ln', R)); ctx.eq(ah(L.b) + ' = ' + ah(rr), '| ln anwenden (ln(e^u) = u)'); return peelRec(L.b, rr, ctx, depth); }
+  ctx.eq('ln(' + ah(a, 5) + sup(ah(L.b, 0)) + ') = ln(' + ah(R) + ')', '| ln anwenden');
+  ctx.eq(ah(L.b, 3) + '·ln(' + ah(a) + ') = ln(' + ah(R) + ')', 'ln(a^u) = u·ln(a)');
+  const rr = tidy(AB('div', AF('ln', R), AF('ln', a))); ctx.eq(ah(L.b) + ' = ' + ah(rr), '| : ln(' + ah(a) + ')');
+  return peelRec(L.b, rr, ctx, depth);
+}
+function rootAst(R, c, sg, signedOdd) {
+  const v = evalC(R), s = toR(Math.abs(v)), e = s && nrootR(s, c);
+  if (e) return AN(sg * rf(e));
+  const base = signedOdd && v < 0 ? tidy(ANEG(R)) : R;
+  const root = c === 2 ? AF('sqrt', base) : AB('pow', base, AN(1 / c, '1/' + c));
+  if (c !== 2) { root.b = AN(1 / c); root._nth = c; }
+  return sg < 0 ? ANEG(root) : root;
+}
+function peelFn(L, R, ctx, depth) {
+  const V = ctx.v, u = L.a, show = (l, rr, why) => ctx.eq(ah(l) + ' = ' + ah(rr), why), Rv = evalC(R);
+  switch (L.n) {
+    case 'exp': return peelPow(AB('pow', AN(Math.E, 'e'), u), R, ctx, depth);
+    case 'ln': { const rr = tidy(AF('exp', R)); ctx.eq(ah(u) + ' = e' + sup(ah(R)), '| e hoch (e^ln(u) = u)'); return peelRec(u, tidy(AB('pow', AN(Math.E, 'e'), R)), ctx, depth); }
+    case 'log10': { const rr = tidy(AB('pow', AN(10), R)); show(u, rr, '| 10 hoch'); return peelRec(u, rr, ctx, depth); }
+    case 'sqrt': return peelPow(AB('pow', u, AN(0.5)), R, ctx, depth);
+    case 'abs': {
+      if (Rv < 0) { ctx.txt('Ein Betrag ist nie negativ ⇒ <b>keine Lösung</b>.'); return []; }
+      if (Math.abs(Rv) < 1e-14) { ctx.eq(ah(u) + ' = 0', 'Betrag = 0'); return peelRec(u, AN(0), ctx, depth); }
+      ctx.eq(ah(u) + ' = ' + ah(R) + ' &nbsp;oder&nbsp; ' + ah(u) + ' = −' + ah(R, 3), 'Betrag: beide Vorzeichen');
+      let out = [];
+      ctx.txt('<b>Fall 1:</b> ' + ah(u) + ' = ' + ah(R)); out = out.concat(peelRec(u, R, ctx, depth));
+      ctx.txt('<b>Fall 2:</b> ' + ah(u) + ' = −' + ah(R, 3)); out = out.concat(peelRec(u, tidy(ANEG(R)), ctx, depth));
+      return out;
+    }
+    case 'sin': case 'cos': case 'tan': return peelTrig(L.n, u, R, ctx, depth);
+    case 'asin': { if (Rv < -PI / 2 - 1e-12 || Rv > PI / 2 + 1e-12) { ctx.txt('arcsin liefert nur Werte zwischen −π/2 und π/2 ⇒ <b>keine Lösung</b>.'); return []; } const rr = tidy(AF('sin', R)); show(u, rr, '| sin anwenden'); return peelRec(u, rr, ctx, depth); }
+    case 'acos': { if (Rv < -1e-12 || Rv > PI + 1e-12) { ctx.txt('arccos liefert nur Werte zwischen 0 und π ⇒ <b>keine Lösung</b>.'); return []; } const rr = tidy(AF('cos', R)); show(u, rr, '| cos anwenden'); return peelRec(u, rr, ctx, depth); }
+    case 'atan': { const rr = tidy(AF('tan', R)); show(u, rr, '| tan anwenden'); return peelRec(u, rr, ctx, depth); }
+    default: err('Für „' + L.n + '“ gibt es noch keinen Rechenweg.');
+  }
+  return [];
+}
+function peelTrig(name, u, R, ctx, depth) {
+  const deg = ctx.opts.angle === 'deg', V = ctx.v, c = evalC(R), full = deg ? 360 : 2 * PI, half = deg ? 180 : PI, conv = deg ? 180 / PI : 1;
+  const nameH = name;
+  if (name !== 'tan' && Math.abs(c) > 1 + 1e-12) { ctx.txt('Der Wert ' + dec4(c) + ' liegt nicht im Bereich [−1; 1] ⇒ ' + nameH + ' kann ihn nie annehmen ⇒ <b>keine Lösung</b>.'); return []; }
+  const cc = Math.abs(c) > 1 ? Math.sign(c) : c;
+  const fams = [];
+  const al = (name === 'sin' ? Math.asin(cc) : name === 'cos' ? Math.acos(cc) : Math.atan(cc)) * conv;
+  const sym = (name === 'sin' ? 'arcsin' : name === 'cos' ? 'arccos' : 'arctan');
+  ctx.txt('Hauptwert: ' + nameH + '⁻¹(' + ah(R) + ') = ' + sym + '(' + ah(R) + ') = ' + angleH(al, deg) + (angleH(al, deg).match(/[π°]/) ? '' : '') + ' &nbsp;(Taschenrechner' + (deg ? ' im DEG-Modus' : ' im RAD-Modus') + ')');
+  const per = name === 'tan' ? half : full;
+  const perH = deg ? (name === 'tan' ? '180°' : '360°') : (name === 'tan' ? 'π' : '2π');
+  const fam1 = { th: al, lab: angleH(al, deg) };
+  fams.push(fam1);
+  if (name === 'sin') fams.push({ th: half - al, lab: angleH(half - al, deg) });
+  if (name === 'cos' && Math.abs(al) > 1e-12) fams.push({ th: -al, lab: angleH(-al, deg) });
+  const uniq = fams.filter((f, i) => fams.findIndex((g) => Math.abs((((g.th - f.th) % per) + per) % per) < 1e-9 || Math.abs((((g.th - f.th) % per) + per) % per - per) < 1e-9) === i);
+  const sign = (f) => (f.th < 0 ? ' − ' + angleH(-f.th, deg) : ' + ' + f.lab);
+  if (uniq.length > 1) ctx.txt('Wegen der Periodizität (Periode ' + perH + ') gibt es ' + (name === 'sin' ? 'zwei Lösungsfamilien (auch ' + (deg ? '180° − α' : 'π − α') + ')' : 'zwei Lösungsfamilien (±α)') + '. Mit k ∈ ℤ:');
+  else ctx.txt('Mit der Periode ' + perH + ' (k ∈ ℤ):');
+  let out = [];
+  uniq.forEach((f, i) => {
+    const th = AN(f.th, f.lab.replace(/<[^>]+>/g, '') === f.lab ? f.lab : f.lab);
+    const rhs = AB('add', th, AB('mul', AN(per, perH), kPar));
+    ctx.eq(ah(u) + ' = ' + (Math.abs(f.th) < 1e-12 ? '' : f.lab + ' + ') + perH + '·k', uniq.length > 1 ? (i + 1) + '. Familie' : '');
+    out = out.concat(peelRec(u, rhs, ctx, depth + 1));
+  });
+  return out;
+}
+
+/* Familien (mit k) im Intervall auflisten */
+function expandFamilies(sols, ctx) {
+  const fams = sols.filter((s) => s.fam), plain = sols.filter((s) => !s.fam);
+  if (!fams.length) return plain;
+  const deg = ctx.opts.angle === 'deg', V = ctx.v;
+  const lo = ctx.opts.lo !== null && ctx.opts.lo !== undefined ? ctx.opts.lo : 0, hi = ctx.opts.hi !== null && ctx.opts.hi !== undefined ? ctx.opts.hi : (deg ? 360 : 2 * PI);
+  ctx.sect('Allgemeine Lösung');
+  fams.forEach((f, i) => ctx.eq(V + ' = ' + f.h.replace(/<[^>]*>/g, (m) => m) + ', &nbsp;k ∈ ℤ', fams.length > 1 ? 'Familie ' + (i + 1) : ''));
+  ctx.txt('Lösungen im Intervall [' + angleH(lo, deg) + '; ' + angleH(hi, deg) + ']' + ' (für passende ganze Zahlen k einsetzen):');
+  const out = plain.slice();
+  fams.forEach((f) => {
+    for (let k = -80; k <= 80; k++) {
+      const v = evalC(f.fam, { k });
+      if (Number.isFinite(v) && v >= lo - 1e-9 && v <= hi + 1e-9) {
+        const r = toR(Math.round(v * 1e9) / 1e9);
+        out.push({ v, h: angleH(v, deg), r: null, kfam: true });
+      }
+    }
+  });
+  const seen = []; const u = [];
+  out.sort((a, b) => a.v - b.v).forEach((s) => { if (!seen.some((x) => Math.abs(x - s.v) < 1e-7)) { seen.push(s.v); u.push(s); } });
+  if (!u.length) ctx.txt('Im Intervall liegt keine Lösung.');
+  return u;
+}
+
+/* sin(x) = cos(x)  ->  tan(x) = 1 usw. */
+function trigSame(L, R, ctx, depth) {
+  const F = tidy(AB('sub', L, R));
+  // Muster a*sin(u) - b*cos(u)
+  const terms = []; (function c(n, sg) { if (n.t === 'add') { c(n.a, sg); c(n.b, sg); } else if (n.t === 'sub') { c(n.a, sg); c(n.b, -sg); } else terms.push([sg, n]); })(F, 1);
+  if (terms.length !== 2) return null;
+  const split = ([sg, n]) => { let k = sg, f = n; if (f.t === 'neg') { k = -k; f = f.a; } if (f.t === 'mul' && !hasVar(f.a, 0)) { k *= evalC(f.a); f = f.b; } return [k, f]; };
+  const [ka, fa] = split(terms[0]), [kb, fb] = split(terms[1]);
+  const isT = (f, nm) => f.t === 'fn' && f.n === nm;
+  let s, c, ks, kc;
+  if (isT(fa, 'sin') && isT(fb, 'cos')) { s = fa; c = fb; ks = ka; kc = kb; } else if (isT(fb, 'sin') && isT(fa, 'cos')) { s = fb; c = fa; ks = kb; kc = ka; } else return null;
+  if (akey(s.a) !== akey(c.a) || !Number.isFinite(ks) || !Number.isFinite(kc) || kc === 0) return null;
+  ctx.sect('sin und cos zusammenfassen');
+  ctx.eq(ah(L) + ' = ' + ah(R), 'Aufgabe');
+  ctx.txt('Auf einer Seite sin, auf der anderen cos, dann durch cos teilen (cos ≠ 0) und tan verwenden: sin(u) / cos(u) = tan(u).');
+  const q = -kc / ks;
+  const rhs = AN(q);
+  ctx.eq('tan(' + ah(s.a) + ') = ' + ah(rhs), 'beide Seiten durch cos(' + ah(s.a) + ') teilen');
+  return expandFamilies(peelTrig('tan', s.a, rhs, ctx, depth), ctx);
+}
+
+/* ln(a) + ln(b) = c usw. */
+function logCombine(L, R, ctx, depth) {
+  const F = tidy(AB('sub', L, R));
+  const terms = []; (function c(n, sg) { if (n.t === 'add') { c(n.a, sg); c(n.b, sg); } else if (n.t === 'sub') { c(n.a, sg); c(n.b, -sg); } else terms.push([sg, n]); })(F, 1);
+  const logs = [], rest = [];
+  terms.forEach(([sg, n]) => {
+    let k = sg, f = n;
+    if (f.t === 'neg') { k = -k; f = f.a; }
+    if (f.t === 'mul' && !hasVar(f.a, 0) && Number.isInteger(evalC(f.a))) { k *= evalC(f.a); f = f.b; }
+    if (f.t === 'fn' && f.n === 'ln' && hasVar(f.a, 0) && Number.isInteger(k)) logs.push([k, f.a]); else rest.push([sg, n]);
+  });
+  if (logs.length < 2 || rest.some(([, n]) => hasVar(n, 0))) return null;
+  ctx.sect('Logarithmen zusammenfassen');
+  ctx.eq(ah(L) + ' = ' + ah(R), 'Aufgabe');
+  ctx.txt('Definitionsmenge: Die Argumente der Logarithmen müssen positiv sein (Probe am Ende). Logarithmusgesetze: ln(a) + ln(b) = ln(a·b), ln(a) − ln(b) = ln(a/b), k·ln(a) = ln(a<sup>k</sup>).');
+  let arg = null;
+  logs.forEach(([k, a]) => { const t = k === 1 ? a : k === -1 ? AB('div', AN(1), a) : AB('pow', a, AN(k)); arg = arg ? AB('mul', arg, t) : t; });
+  let cst = AN(0); rest.forEach(([sg, n]) => { cst = AB('add', cst, sg < 0 ? ANEG(n) : n); });
+  const rhs = tidy(ANEG(cst));
+  ctx.eq('ln(' + ah(arg) + ') = ' + ah(rhs), 'zusammengefasst');
+  const eArg = tidy(AB('pow', AN(Math.E, 'e'), rhs));
+  ctx.eq(ah(arg) + ' = ' + ah(eArg), '| e hoch');
+  return solveEq(arg, eArg, ctx, depth + 1);
+}
+
+/* Substitution */
+function replaceAtom(n, key, z) { return mapAst(n, (m) => (akey(m) === key ? z : undefined)); }
+function rewriteExp(n) {
+  // c^(k*x + l)  ->  c^l * (c^x)^k  ; liefert {ast, base, k0} oder null
+  const info = [];
+  (function scan(m) {
+    if (m.t === 'pow' && !hasVar(m.a, 0) && hasVar(m.b, 0) && evalC(m.a) > 0) { const p = a2p(m.b, 0); if (p && pdeg(p) === 1) info.push({ base: m.a, bk: akey(m.a), k: p[1], l: p[0] }); }
+    else if (m.t === 'fn' && m.n === 'exp' && hasVar(m.a, 0)) { const p = a2p(m.a, 0); if (p && pdeg(p) === 1) info.push({ base: AN(Math.E, 'e'), bk: 'e', k: p[1], l: p[0] }); }
+    if (m.a && typeof m.a === 'object') scan(m.a);
+    if (m.b && typeof m.b === 'object' && m.t !== 'num') scan(m.b);
+  })(n);
+  if (!info.length) return null;
+  const bk = info[0].bk;
+  if (info.some((i) => i.bk !== bk)) return null;
+  let L = 1, g = 0; info.forEach((i) => { L = lcmInt(L, i.k.d); });
+  info.forEach((i) => { g = ig(g, Math.round(Math.abs(i.k.n * L / i.k.d))); });
+  const k0 = R(g, L);
+  if (rz(k0)) return null;
+  return { base: info[0].base, k0, info };
+}
+function substAtom(L, R, ctx, depth) {
+  const V = ctx.v;
+  const z = AV(9, 'z'); const toZ = (n) => mapAst(n, (m) => (m.t === 'var' && m.i === 9 ? AV(0, 'z') : undefined));
+  let atomLabel = null, atomAst = null, Lz = null, Rz = null;
+  // 1. Exponentialfunktion
+  const ex = rewriteExp(AB('sub', L, R));
+  const conv = (n) => mapAst(n, (m) => {
+    let b, E;
+    if (m.t === 'pow' && !hasVar(m.a, 0) && hasVar(m.b, 0)) { b = m.a; E = m.b; } else if (m.t === 'fn' && m.n === 'exp' && hasVar(m.a, 0)) { b = AN(Math.E, 'e'); E = m.a; } else return undefined;
+    const p = a2p(E, 0); if (!p || pdeg(p) !== 1) return AB('mul', AN(NaN), AN(1));
+    const kq = rdiv(p[1], ex.k0);
+    if (!ri(kq)) return AB('mul', AN(NaN), AN(1));
+    const cl = AB('pow', b, AN(rf(p[0])));
+    const zk = kq.n === 1 ? z : AB('pow', z, AN(kq.n));
+    return rz(p[0]) ? zk : AB('mul', tidy(cl), zk);
+  });
+  if (ex) {
+    const l2 = conv(L), r2 = conv(R);
+    const bad = (n) => { let b = false; mapAst(n, (m) => { if (m.t === 'num' && Number.isNaN(m.v)) b = true; return undefined; }); return b; };
+    if (!bad(l2) && !bad(r2) && !hasVar(l2, 0) && !hasVar(r2, 0) && a2r(toZ(l2), 0) && a2r(toZ(r2), 0)) {
+      Lz = l2; Rz = r2;
+      atomAst = AB('pow', ex.base, req(ex.k0, R1) ? AV(0, V) : AB('mul', AN(rf(ex.k0)), AV(0, V)));
+      atomLabel = ah(ex.base, 5) + sup(rH(ex.k0).replace(/^1$/, '') + V);
+      if (req(ex.k0, R1)) atomLabel = ah(ex.base, 5) + sup(V);
+    }
+  }
+  // 2. sin/cos/tan/ln/sqrt(...)
+  if (!Lz) {
+    const cands = []; (function scan(m) { if (m.t === 'fn' && ['sin', 'cos', 'tan', 'ln', 'log10', 'sqrt'].includes(m.n) && hasVar(m.a, 0)) cands.push(m); if (m.a && typeof m.a === 'object') scan(m.a); if (m.b && typeof m.b === 'object' && m.t !== 'num') scan(m.b); })(AB('sub', L, R));
+    const seen = new Set();
+    for (const a of cands) {
+      const key = akey(a); if (seen.has(key)) continue; seen.add(key);
+      let l2 = replaceAtom(L, key, z), r2 = replaceAtom(R, key, z);
+      // cos^2 = 1 - sin^2
+      if (!hasVar(l2, 0) && !hasVar(r2, 0) && a2r(toZ(l2), 0) && a2r(toZ(r2), 0)) { Lz = l2; Rz = r2; atomAst = a; atomLabel = ah(a); break; }
+      if ((a.n === 'sin' || a.n === 'cos')) {
+        const other = a.n === 'sin' ? 'cos' : 'sin', okey = akey(AF(other, a.a));
+        const idn = (s) => mapAst(s, (m) => (m.t === 'pow' && akey(m.a) === okey && m.b.t === 'num' && m.b.v === 2 ? AB('sub', AN(1), AB('pow', z, AN(2))) : undefined));
+        l2 = idn(replaceAtom(L, key, z)); r2 = idn(replaceAtom(R, key, z));
+        if (!hasVar(l2, 0) && !hasVar(r2, 0) && !countKey(l2, okey) && !countKey(r2, okey) && a2r(toZ(l2), 0) && a2r(toZ(r2), 0)) { Lz = l2; Rz = r2; atomAst = a; atomLabel = ah(a); ctx.__identity = other; break; }
+      }
+    }
+  }
+  // 3. sqrt(x)
+  if (!Lz) {
+    const sq = (m) => (m.t === 'fn' && m.n === 'sqrt' && m.a.t === 'var') || (m.t === 'pow' && m.a.t === 'var' && m.b.t === 'num' && m.b.v === 0.5);
+    let has = false; mapAst(AB('sub', L, R), (m) => { if (sq(m)) has = true; return undefined; });
+    if (has) {
+      const t = (n) => mapAst(n, (m) => (sq(m) ? z : m.t === 'var' ? AB('pow', z, AN(2)) : undefined));
+      const l2 = t(L), r2 = t(R);
+      if (!hasVar(l2, 0) && !hasVar(r2, 0) && a2r(toZ(l2), 0) && a2r(toZ(r2), 0)) { Lz = l2; Rz = r2; atomAst = AF('sqrt', AV(0, V)); atomLabel = rt(V); }
+    }
+  }
+  if (!Lz) return null;
+  Lz = toZ(Lz); Rz = toZ(Rz);
+  ctx.sect('Substitution');
+  ctx.eq(ah(L) + ' = ' + ah(R), 'Aufgabe');
+  ctx.txt('Substitution: <b>z = ' + atomLabel + '</b>' + (ctx.__identity ? ' &nbsp;(mit ' + (ctx.__identity === 'cos' ? 'cos²(u) = 1 − sin²(u)' : 'sin²(u) = 1 − cos²(u)') + ')' : ''));
+  delete ctx.__identity;
+  ctx.eq(ah(Lz) + ' = ' + ah(Rz), 'in z umgeschrieben');
+  const zctx = Object.assign({}, ctx, { v: 'z' });
+  const zs = finishLight(solveEq(Lz, Rz, zctx, depth + 1), Lz, Rz);
+  ctx.sect('Rücksubstitution');
+  let out = [];
+  if (!zs.length) ctx.txt('Für z gibt es keine Lösung ⇒ auch für ' + V + ' nicht.');
+  zs.forEach((zv, i) => {
+    ctx.eq('z' + sub(i + 1) + ' = ' + zv.h + (zv.r ? '' : approxH(zv.v)) + ' &nbsp;⇒&nbsp; ' + atomLabel + ' = ' + zv.h, '');
+    const rhs = AN(zv.v, zv.r ? undefined : zv.h);
+    const part = peelRec(atomAst, rhs, ctx, depth + 1);
+    out = out.concat(part);
+  });
+  return expandFamilies(out, ctx);
+}
+function countKey(n, key) { let c = 0; mapAst(n, (m) => { if (akey(m) === key) c++; return undefined; }); return c; }
+function finishLight(sols, L, R) {
+  const f = compileAst(AB('sub', L, R));
+  return listOrdered(sols).filter((s) => { const y = f(s.v); return s.approx || (Number.isFinite(y) && Math.abs(y) < 1e-7 * Math.max(1, Math.abs(s.v))); });
+}
+
+/* Wurzelgleichung */
+function sqrtEq(L, R, ctx, depth) {
+  const V = ctx.v;
+  const F = AB('sub', L, R), nodes = new Map();
+  mapAst(F, (m) => { if (((m.t === 'fn' && m.n === 'sqrt') || (m.t === 'pow' && m.b.t === 'num' && m.b.v === 0.5)) && hasVar(m.a, 0)) nodes.set(akey(m), m); return undefined; });
+  if (nodes.size !== 1) return null;
+  const [key, node] = [...nodes][0];
+  const s = AV(1, 's'), Fs = replaceAtom(F, key, s);
+  if (hasVar(Fs, 1) === false) return null;
+  const G = (v) => mapAst(Fs, (m) => (m.t === 'var' && m.i === 1 ? AN(v) : undefined));
+  const g0 = a2p(G(0), 0), g1 = a2p(G(1), 0), gm = a2p(G(-1), 0), g2 = a2p(G(2), 0);
+  if (!g0 || !g1 || !gm || !g2) return null;
+  const B = pscale(psub(g1, gm), mkR(1, 2)), Cc = psub(pscale(padd(g1, gm), mkR(1, 2)), g0);
+  if (!pIsZero(psub(g2, padd(padd(g0, pscale(B, mkR(2))), pscale(Cc, mkR(4)))))) return null;
+  const rad = a2p(node.t === 'fn' ? node.a : node.a, 0); if (!rad) return null;
+  const A2 = padd(g0, pmul(Cc, rad));
+  if (pdeg(B) !== 0) return null;
+  const b0 = B[0];
+  if (rz(b0)) return null;
+  ctx.sect('Wurzelgleichung');
+  ctx.eq(ah(L) + ' = ' + ah(R), 'Aufgabe');
+  const P = pscale(A2, rneg(rdiv(R1, b0)));
+  ctx.eq(rt(polyH(rad, V)) + ' = ' + polyH(P, V), 'Wurzel isolieren');
+  ctx.txt('Quadrieren ist <b>keine Äquivalenzumformung</b> ⇒ am Ende ist eine Probe nötig. Es muss gelten: ' + polyH(rad, V) + ' ≥ 0 und ' + polyH(P, V) + ' ≥ 0.');
+  const P2 = pmul(P, P);
+  ctx.eq(polyH(rad, V) + ' = ' + polyH(P2, V), '| quadrieren');
+  const sols = solvePolyEq(rad, P2, ctx);
+  return sols;
+}
+
+/* Betragsgleichung mit x auch außerhalb */
+function absEq(L, R, ctx, depth) {
+  const nodes = new Map();
+  mapAst(AB('sub', L, R), (m) => { if (m.t === 'fn' && m.n === 'abs' && hasVar(m.a, 0)) nodes.set(akey(m), m); return undefined; });
+  if (nodes.size !== 1) return null;
+  const [key, node] = [...nodes][0], u = node.a;
+  const up = a2p(u, 0); if (!up) return null;
+  ctx.sect('Betrag: Fallunterscheidung');
+  ctx.eq(ah(L) + ' = ' + ah(R), 'Aufgabe');
+  const ZERO = AN(0);
+  let out = [];
+  [[1, '≥'], [-1, '&lt;']].forEach(([sg, cmp], i) => {
+    ctx.txt('<b>Fall ' + (i + 1) + ':</b> ' + ah(u) + ' ' + cmp + ' 0 &nbsp;⇒&nbsp; |' + ah(u) + '| = ' + (sg < 0 ? '−(' : '') + ah(u) + (sg < 0 ? ')' : ''));
+    const rep = sg > 0 ? u : ANEG(u);
+    const l2 = replaceAtom(L, key, rep), r2 = replaceAtom(R, key, rep);
+    ctx.eq(ah(l2) + ' = ' + ah(r2), 'Betrag ersetzt');
+    const sub2 = solveEq(l2, r2, ctx, depth + 1);
+    sub2.forEach((s) => {
+      const uv = peval(up, s.v);
+      const ok = sg > 0 ? uv >= -1e-9 : uv < -1e-9;
+      if (ok) out.push(s); else ctx.txt(V0(ctx) + ' = ' + s.h + ' erfüllt die Bedingung ' + ah(u) + ' ' + cmp + ' 0 nicht ⇒ verwerfen.');
+    });
+  });
+  return out;
+}
+const V0 = (ctx) => ctx.v;
+
+/* Notlösung: Näherung */
+function numericFallback(L, R, ctx) {
+  const deg = ctx.opts.angle === 'deg', F = AB('sub', deg ? degWrap(L) : L, deg ? degWrap(R) : R), f = compileAst(F);
+  ctx.sect('Näherungslösung');
+  ctx.txt('Diese Gleichung lässt sich nicht mit Schulmethoden exakt nach ' + ctx.v + ' auflösen. Sie wird mit einem Näherungsverfahren (Intervallhalbierung) gelöst:');
+  const fx = (x) => f(x, 0);
+  const lo = ctx.opts.lo !== null && ctx.opts.lo !== undefined ? ctx.opts.lo : -50, hi = ctx.opts.hi !== null && ctx.opts.hi !== undefined ? ctx.opts.hi : 50;
+  const rs = findRoots(fx, lo, hi);
+  if (!rs.length) { ctx.txt('Im Bereich [' + lo + '; ' + hi + '] wurde keine Lösung gefunden.'); return []; }
+  ctx.approx = true;
+  return rs.map((v) => ({ v, h: dec4(v), approx: true }));
+}
+
+/* ===== Automatische Rechenwege: Schnittpunkte, Nullstellen, Extrema, Wendepunkte ===== */
+const valH = (v) => { const r = toR(Math.round(v * 1e9) / 1e9); return r && r.d <= 1000 ? rH(r) : dec4(v); };
+function solveAnalysis(kind, exprs, opts = {}, scope, names) {
+  const nf = String((names && names[0]) || 'f').replace(/'/g, '′'), ng = String((names && names[1]) || 'g').replace(/'/g, '′');
+  const V = 'x', pctx = { scope: scope || new Map(), missing: new Set() };
+  const P = (s) => (typeof s === 'string' ? parseFnAst(s, pctx, [V]) : s);
+  const steps = [], sect = (h) => steps.push({ k: 'sect', h }), txt = (h) => steps.push({ k: 'txt', h });
+  const eq = (h, why) => steps.push({ k: 'eq', h, why: why || '' }), res = (h) => steps.push({ k: 'res', h });
+  const sub1 = (L, R) => { const r = solveAst(L, R, mkCtx(Object.assign({}, opts, { v: V })), V); r.steps.forEach((s) => steps.push(s)); return r; };
+  const fa = P(exprs[0]);
+  const fv = compileAst(fa);
+  const pts = [];
+  if (kind === 'schnitt') {
+    const ga = P(exprs[1]);
+    sect('Schnittpunkte der Graphen');
+    eq(nf + '(x) = ' + ah(fa)); eq(ng + '(x) = ' + ah(ga));
+    txt('Am Schnittpunkt haben beide Graphen denselben y-Wert: <b>' + nf + '(x) = ' + ng + '(x)</b> (Gleichsetzen).');
+    const r = sub1(fa, ga);
+    if (r.sols.length) { sect('y-Koordinaten (in ' + nf + '(x) einsetzen)'); r.sols.forEach((s, i) => { const y = fv(s.v); eq(nf + '(' + s.h + ') = ' + valH(y)); pts.push([s, y]); }); }
+    sect('Ergebnis: Schnittpunkte');
+    res(pts.length ? pts.map(([s, y], i) => 'S' + sub(i + 1) + '(' + s.h + ' | ' + valH(y) + ')').join(',&nbsp;&nbsp; ') : 'Keine Schnittpunkte.');
+  } else if (kind === 'nst') {
+    sect('Nullstellen'); eq(nf + '(x) = ' + ah(fa)); txt('Nullstellen: Der Funktionswert ist 0, also <b>' + nf + '(x) = 0</b>.');
+    const r = sub1(fa, AN(0));
+  } else if (kind === 'extrem' || kind === 'wende') {
+    const d1 = simp(dd(fa, 0)), d2 = simp(dd(d1, 0)), d3 = simp(dd(d2, 0));
+    const w = kind === 'wende';
+    sect('Ableitungen');
+    eq(nf + '(x) = ' + ah(fa)); eq(nf + '′(x) = ' + ah(d1)); eq(nf + '″(x) = ' + ah(d2)); if (w) eq(nf + '‴(x) = ' + ah(d3));
+    sect('Notwendige Bedingung');
+    txt(w ? 'Wendepunkte: <b>' + nf + '″(x) = 0</b>' : 'Extrempunkte: <b>' + nf + '′(x) = 0</b> (waagerechte Tangente)');
+    const r = sub1(w ? d2 : d1, AN(0));
+    if (r.sols.length) {
+      sect('Hinreichende Bedingung');
+      const hd = w ? d3 : d2, hf = compileAst(hd), f1 = compileAst(d1);
+      txt(w ? 'Wendestelle, wenn zusätzlich <b>' + nf + '‴(x) ≠ 0</b> ist.' : '<b>' + nf + '″(x) &gt; 0</b> ⇒ Tiefpunkt, &nbsp;<b>' + nf + '″(x) &lt; 0</b> ⇒ Hochpunkt.');
+      r.sols.forEach((s) => {
+        const h = hf(s.v), fin = Math.abs(h) < 1e-9 ? 0 : h, hn = w ? nf + "‴" : nf + '″';
+        let verdict;
+        if (fin !== 0) verdict = w ? 'ungleich 0 ⇒ <b>Wendestelle</b>' : (fin > 0 ? '&gt; 0 ⇒ <b>Tiefpunkt</b>' : '&lt; 0 ⇒ <b>Hochpunkt</b>');
+        else if (!w) { const a = f1(s.v - 1e-3), b = f1(s.v + 1e-3); verdict = a * b < 0 ? '= 0 ⇒ Vorzeichenwechsel von ' + nf + '′ prüfen: <b>' + (a < 0 ? 'Tiefpunkt' : 'Hochpunkt') + '</b>' : '= 0 und ' + nf + '′ wechselt das Vorzeichen nicht ⇒ <b>Sattelpunkt</b>'; }
+        else verdict = '= 0 ⇒ kein Wendepunkt (kein Vorzeichenwechsel von ' + nf + '″ nachweisbar)';
+        const kindName = w ? 'W' : (fin > 0 ? 'T' : fin < 0 ? 'H' : (/Tiefpunkt/.test(verdict) ? 'T' : /Hochpunkt/.test(verdict) ? 'H' : 'Sattel'));
+        eq(hn + '(' + s.h + ') = ' + valH(h) + '  ' + verdict);
+        if (/Sattel|kein Wendepunkt/.test(verdict)) return;
+        pts.push([s, fv(s.v), kindName]);
+      });
+      sect('y-Koordinaten');
+      pts.forEach(([s, y]) => eq(nf + '(' + s.h + ') = ' + valH(y)));
+      sect('Ergebnis: ' + (w ? 'Wendepunkte' : 'Extrempunkte'));
+      res(pts.length ? pts.map(([s, y, k]) => k + '(' + s.h + ' | ' + valH(y) + ')').join(',&nbsp;&nbsp; ') : 'Keine ' + (w ? 'Wendepunkte' : 'Extrempunkte') + '.');
+    }
+  } else err('Unbekannter Rechenweg: ' + kind);
+  return { steps, sols: pts.map((p) => p[0]), v: V };
+}
+
+/* ===== Raumgeometrie: Rechenwege fuer Schnitt, Abstand, Winkel ===== */
+const G_NAMES = ['x', 'y', 'z'];
+function rv(v, dim) {
+  return v.slice(0, dim).map((x) => {
+    const r = toR(Math.round(x * 1e9) / 1e9);
+    if (!r || r.d > 1000) err('Für diesen Rechenweg brauchen die Angaben ganze Zahlen oder Brüche.');
+    return r;
+  });
+}
+const rvec = (v) => v.map((x) => rv([x], 1)[0]);
+const vecH = (v) => '<span class="vc">' + v.map((r) => '<span>' + rH(r) + '</span>').join('') + '</span>';
+const vadd = (a, b) => a.map((x, i) => radd(x, b[i]));
+const vsub = (a, b) => a.map((x, i) => rsub(x, b[i]));
+const vscale = (a, k) => a.map((x) => rmul(x, k));
+const vdot = (a, b) => a.reduce((s, x, i) => radd(s, rmul(x, b[i])), R0);
+const vcross = (a, b) => [rsub(rmul(a[1], b[2]), rmul(a[2], b[1])), rsub(rmul(a[2], b[0]), rmul(a[0], b[2])), rsub(rmul(a[0], b[1]), rmul(a[1], b[0]))];
+const vzero = (a) => a.every(rz);
+const rpar = (r) => (rsg(r) < 0 ? '(' + rH(r) + ')' : rH(r));
+function linH(cs, names) {
+  let out = '', first = true;
+  cs.forEach((c, i) => {
+    if (rz(c)) return;
+    const a = rabs(c), t = (req(a, R1) ? '' : rH(a)) + names[i];
+    out += first ? (c.n < 0 ? '−' : '') + t : (c.n < 0 ? ' − ' : ' + ') + t;
+    first = false;
+  });
+  return first ? '0' : out;
+}
+const affH = (p, t) => polyH([p[0], p[1]], t);
+const aprx = (v) => (Number.isInteger(Math.round(v * 1e9) / 1e9) ? '' : ' ≈ ' + dec4(v));
+/* Wurzel aus nichtnegativer rationaler Zahl: {h, v} */
+function sqrtHtml(r) {
+  const s = sqrtR(r), v = Math.sqrt(rf(r));
+  return { v, h: s.m === 1 ? rH(s.c) : radH(s.c, s.m), c: s.c, m: s.m };
+}
+const lenH = (vec) => sqrtHtml(vdot(vec, vec));
+/* A / sqrt(N) exakt, rationalisiert */
+function quotRoot(A, N) {
+  const s = sqrtR(N); // sqrt(N) = c*sqrt(m)
+  const coef = rdiv(A, rmul(s.c, R(s.m)));
+  const v = rf(A) / Math.sqrt(rf(N));
+  return { v, h: s.m === 1 ? rH(rdiv(A, s.c)) : radH(coef, s.m), s };
+}
+const lab4 = ['I', 'II', 'III', 'IV'];
+function normRow(r) {
+  let L = 1; r.forEach((c) => { L = lcmInt(L, c.d); });
+  const ints = r.map((c) => (c.n * L) / c.d); let g = 0; ints.forEach((v) => { g = ig(g, v); });
+  g = g || 1;
+  return { row: ints.map((v) => R(v / g)), div: g };
+}
+function showSys(ctx, rows, names, whys) {
+  rows.forEach((r, i) => ctx.eq(lab4[i] + ': &nbsp;' + linH(r.slice(0, -1), names) + ' = ' + rH(r[r.length - 1]), (whys && whys[i]) || ''));
+}
+/* Gauss-Verfahren mit Anzeige. Rueckgabe {kind:'none'|'unique'|'line', sol:[[c0,c1],...]} */
+function gauss(ctx, rows0, names, tname) {
+  const n = names.length;
+  let rows = rows0.map((r) => normRow(r).row);
+  ctx.txt('Gleichungssystem (ganzzahlig, damit es sich leichter rechnet):');
+  showSys(ctx, rows, names);
+  let pr = 0; const pivots = [];
+  for (let c = 0; c < n && pr < rows.length; c++) {
+    let k = -1; for (let i = pr; i < rows.length; i++) if (!rz(rows[i][c])) { k = i; break; }
+    if (k < 0) continue;
+    if (k !== pr) { const tmp = rows[k]; rows[k] = rows[pr]; rows[pr] = tmp; const w = []; w[pr] = lab4[pr] + ' ↔ ' + lab4[k]; w[k] = lab4[k] + ' ↔ ' + lab4[pr]; ctx.txt('Gleichungen vertauschen, damit oben ' + names[c] + ' vorkommt:'); showSys(ctx, rows, names, w); }
+    const whys = []; let changed = false;
+    for (let i = pr + 1; i < rows.length; i++) {
+      const a = rows[i][c].n, b = rows[pr][c].n;
+      if (a === 0) continue;
+      const g0 = ig(a, b), f1 = b / g0, f2 = a / g0;
+      const raw = rows[i].map((x, j) => rsub(rmul(x, R(f1)), rmul(rows[pr][j], R(f2))));
+      const nr = normRow(raw);
+      rows[i] = nr.row; changed = true;
+      whys[i] = (f1 === 1 ? '' : f1 + '·') + lab4[i] + (f2 > 0 ? ' − ' : ' + ') + (Math.abs(f2) === 1 ? '' : Math.abs(f2) + '·') + lab4[pr] + (nr.div > 1 ? ', dann : ' + nr.div : '');
+    }
+    if (changed) { ctx.txt(names[c] + ' in den Gleichungen darunter eliminieren:'); showSys(ctx, rows, names, whys); }
+    pivots.push(c); pr++;
+  }
+  for (let i = pr; i < rows.length; i++) {
+    if (!rz(rows[i][n])) { ctx.txt('Die ' + (i + 1) + '. Gleichung lautet <b>0 = ' + rH(rows[i][n]) + '</b>. Das ist ein Widerspruch.'); return { kind: 'none' }; }
+  }
+  rows = rows.slice(0, pr);
+  const free = []; for (let c = 0; c < n; c++) if (!pivots.includes(c)) free.push(c);
+  if (free.length > 1) err('Das Gleichungssystem hat mehr als einen freien Parameter.');
+  const sol = new Array(n);
+  ctx.txt(free.length ? 'Von unten nach oben auflösen (' + names[free[0]] + ' = ' + tname + ' als Parameter):' : 'Von unten nach oben einsetzen:');
+  if (free.length) { sol[free[0]] = [R0, R1]; ctx.eq(names[free[0]] + ' = ' + tname, 'frei gewählt'); }
+  for (let i = pr - 1; i >= 0; i--) {
+    const pc = pivots[i], a = rows[i][pc];
+    let num = [rows[i][n], R0], numH = rH(rows[i][n]), hasTerms = false;
+    for (let j = pc + 1; j < n; j++) {
+      const aj = rows[i][j]; if (rz(aj)) continue;
+      num = [rsub(num[0], rmul(aj, sol[j][0])), rsub(num[1], rmul(aj, sol[j][1]))];
+      numH += (rsg(aj) > 0 ? ' − ' : ' + ') + (req(rabs(aj), R1) ? '' : rH(rabs(aj)) + '·') + '(' + (sol[j][1].n === 0 ? rH(sol[j][0]) : affH(sol[j], tname)) + ')'; hasTerms = true;
+    }
+    const res = [rdiv(num[0], a), rdiv(num[1], a)];
+    sol[pc] = res;
+    const rhsH = req(a, R1) ? numH : fr(numH, rH(a));
+    const resH = res[1].n === 0 ? rH(res[0]) : affH(res, tname);
+    ctx.eq(names[pc] + ' = ' + rhsH + (hasTerms || !req(a, R1) ? ' = ' + resH : ''), 'aus ' + lab4[i]);
+  }
+  return { kind: free.length ? 'line' : 'unique', sol, free: free[0] };
+}
+function ptH(v) { return '(' + v.map(rH).join(' | ') + ')'; }
+function setLine(ctx, name, P, u, par) { ctx.eq(name + ': &nbsp;X = ' + vecH(P) + ' + ' + par + '·' + vecH(u)); }
+
+/* ----- Gerade und Ebene ----- */
+function rwLinePlane(ctx, L, E, A) {
+  const P = rv(L.p, 3), u = rv(L.d, 3), n = rv(E.n, 3), d = rv([E.d], 1)[0];
+  ctx.sect('Gegeben');
+  setLine(ctx, 'g', P, u, 't');
+  ctx.eq('E: &nbsp;' + linH(n, G_NAMES) + ' = ' + rH(d));
+  ctx.sect('Gerade in die Ebenengleichung einsetzen');
+  ctx.txt('Jeder Punkt der Geraden hat die Koordinaten:');
+  [0, 1, 2].forEach((i) => ctx.eq(G_NAMES[i] + ' = ' + polyH([P[i], u[i]], 't')));
+  ctx.txt('Diese Koordinaten setzt man in die Ebenengleichung ein:');
+  const parts = [0, 1, 2].filter((i) => !rz(n[i])).map((i) => (req(n[i], R1) ? '' : rpar(n[i]) + '·') + '(' + polyH([P[i], u[i]], 't') + ')');
+  ctx.eq(parts.join(' + ') + ' = ' + rH(d));
+  const a = vdot(n, u), b = vdot(n, P);
+  ctx.eq(polyH([b, a], 't') + ' = ' + rH(d), 'ausmultiplizieren und zusammenfassen');
+  if (rz(a)) {
+    ctx.txt('Der Faktor vor t ist 0 (n·u = 0): Die Gerade verläuft parallel zur Ebene.');
+    if (req(b, d)) { ctx.eq(rH(b) + ' = ' + rH(d), 'wahre Aussage'); ctx.res('Die Gerade <b>liegt in der Ebene</b> (unendlich viele gemeinsame Punkte).'); }
+    else { ctx.eq(rH(b) + ' = ' + rH(d), 'falsche Aussage'); ctx.res('Die Gerade ist <b>echt parallel</b> zur Ebene: kein Schnittpunkt.'); }
+    return;
+  }
+  const rhs = rsub(d, b);
+  if (!rz(b)) ctx.eq(rH(a) + '·t = ' + rH(rhs), opSub(b));
+  const t = rdiv(rhs, a);
+  ctx.eq('t = ' + rH(t), req(a, R1) ? '' : '| : ' + rpar(a));
+  ctx.txt('Weil ' + 'n·u = ' + rH(a) + ' ≠ 0 ist, schneidet die Gerade die Ebene in genau einem Punkt.');
+  ctx.sect('Schnittpunkt berechnen');
+  ctx.txt('t in die Geradengleichung einsetzen:');
+  const S = vadd(P, vscale(u, t));
+  ctx.eq('X = ' + vecH(P) + ' + ' + rpar(t) + '·' + vecH(u));
+  ctx.eq('X = ' + vecH(S));
+  ctx.res('Schnittpunkt &nbsp;S' + ptH(S));
+  const f = compileAst(AN(0)); // Platzhalter, damit nichts Weiteres noetig ist
+}
+
+/* ----- Gerade und Gerade ----- */
+function rwLineLine(ctx, L1, L2, dim) {
+  const P = rv(L1.p, dim), u = rv(L1.d, dim), Q = rv(L2.p, dim), v = rv(L2.d, dim);
+  ctx.sect('Gegeben');
+  setLine(ctx, 'g', P, u, 's');
+  setLine(ctx, 'h', Q, v, 't');
+  ctx.sect('Richtungsvektoren vergleichen');
+  const kol = (a, b) => { for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (!rz(rsub(rmul(a[i], b[j]), rmul(a[j], b[i])))) return false; return true; };
+  if (kol(u, v)) {
+    const i0 = u.findIndex((x) => !rz(x)), k = rdiv(v[i0], u[i0]);
+    ctx.eq('v = ' + rpar(k) + '·u', 'Die Richtungsvektoren sind Vielfache voneinander ⇒ g ∥ h');
+    ctx.sect('Liegt der Aufpunkt von h auf g?');
+    const w = vsub(Q, P);
+    ctx.eq('Q − P = ' + vecH(Q) + ' − ' + vecH(P) + ' = ' + vecH(w));
+    const j0 = u.findIndex((x) => !rz(x)), m = rdiv(w[j0], u[j0]);
+    const ok = vzero(vsub(w, vscale(u, m)));
+    ctx.eq('Q − P = ' + rpar(m) + '·u ' + (ok ? '✓' : '✗'), ok ? 'Q − P ist ein Vielfaches von u' : 'Q − P ist kein Vielfaches von u');
+    ctx.res(ok ? 'Die Geraden sind <b>identisch</b>.' : 'Die Geraden sind <b>echt parallel</b> (kein gemeinsamer Punkt).');
+    return;
+  }
+  ctx.txt('Die Richtungsvektoren sind <b>keine</b> Vielfachen voneinander: Die Geraden sind nicht parallel. Jetzt prüfen wir, ob sie sich schneiden.');
+  ctx.sect('Gleichsetzen');
+  ctx.eq(vecH(P) + ' + s·' + vecH(u) + ' = ' + vecH(Q) + ' + t·' + vecH(v));
+  ctx.txt('Das sind ' + dim + ' Gleichungen für die zwei Unbekannten s und t. Alle Terme mit s und t auf die linke Seite:');
+  const rows = []; for (let i = 0; i < dim; i++) rows.push([u[i], rneg(v[i]), rsub(Q[i], P[i])]);
+  ctx.sect('Gleichungssystem lösen');
+  const res = gauss(ctx, rows, ['s', 't'], 't');
+  if (res.kind === 'none') { ctx.res('Das System hat <b>keine Lösung</b>: Die Geraden sind <b>windschief</b> (weder parallel noch gemeinsamer Punkt).'); return; }
+  const s = res.sol[0][0], t = res.sol[1][0];
+  ctx.txt('Das System ist lösbar: s = ' + rH(s) + ', t = ' + rH(t) + '. Die Geraden schneiden sich.');
+  ctx.sect('Schnittpunkt berechnen');
+  const S = vadd(P, vscale(u, s));
+  ctx.txt('s in die Gleichung von g einsetzen:');
+  ctx.eq('X = ' + vecH(P) + ' + ' + rpar(s) + '·' + vecH(u));
+  ctx.eq('X = ' + vecH(S));
+  ctx.res('Schnittpunkt &nbsp;S' + ptH(S));
+}
+
+/* ----- Ebene und Ebene ----- */
+function rwPlanePlane(ctx, E1, E2) {
+  const n1 = rv(E1.n, 3), n2 = rv(E2.n, 3), d1 = rv([E1.d], 1)[0], d2 = rv([E2.d], 1)[0];
+  ctx.sect('Gegeben');
+  ctx.eq('E₁: &nbsp;' + linH(n1, G_NAMES) + ' = ' + rH(d1));
+  ctx.eq('E₂: &nbsp;' + linH(n2, G_NAMES) + ' = ' + rH(d2));
+  ctx.sect('Normalenvektoren vergleichen');
+  const par = vzero(vcross(n1, n2));
+  if (par) {
+    const i0 = n1.findIndex((x) => !rz(x)), k = rdiv(n2[i0], n1[i0]);
+    ctx.eq('n₂ = ' + rpar(k) + '·n₁', 'Die Normalenvektoren sind Vielfache voneinander ⇒ E₁ ∥ E₂');
+    const same = req(d2, rmul(k, d1));
+    ctx.eq(rH(d2) + (same ? ' = ' : ' ≠ ') + rpar(k) + '·' + rpar(d1), 'Auch die rechte Seite muss mit ' + rpar(k) + ' multipliziert passen');
+    ctx.res(same ? 'Die Ebenen sind <b>identisch</b>.' : 'Die Ebenen sind <b>echt parallel</b>: keine Schnittgerade.');
+    return;
+  }
+  ctx.txt('Die Normalenvektoren sind keine Vielfachen voneinander: Die Ebenen schneiden sich in einer Geraden.');
+  ctx.sect('Gleichungssystem lösen');
+  ctx.txt('Zwei Gleichungen, drei Unbekannte: Eine Unbekannte wird als Parameter t gewählt.');
+  let fi = 2;
+  for (const c of [2, 1, 0]) { const o = [0, 1, 2].filter((i) => i !== c); if (!rz(rsub(rmul(n1[o[0]], n2[o[1]]), rmul(n1[o[1]], n2[o[0]])))) { fi = c; break; } }
+  const order = [0, 1, 2].filter((i) => i !== fi).concat([fi]);
+  const names = order.map((i) => G_NAMES[i]);
+  const rows = [[...order.map((i) => n1[i]), d1], [...order.map((i) => n2[i]), d2]];
+  const res = gauss(ctx, rows, names, 't');
+  const pt = [R0, R0, R0], dir = [R0, R0, R0];
+  order.forEach((idx, j) => { pt[idx] = res.sol[j][0]; dir[idx] = res.sol[j][1]; });
+  ctx.sect('Schnittgerade angeben');
+  [0, 1, 2].forEach((i) => ctx.eq(G_NAMES[i] + ' = ' + polyH([pt[i], dir[i]], 't')));
+  ctx.eq('g: &nbsp;X = ' + vecH(pt) + ' + t·' + vecH(dir));
+  const nr = normRow([...dir, R0]), dir2 = nr.row.slice(0, 3);
+  if (!dir.every((x) => ri(x))) { ctx.txt('Der Richtungsvektor darf mit einer Zahl multipliziert werden (die Gerade bleibt gleich). Ohne Brüche:'); ctx.eq('g: &nbsp;X = ' + vecH(pt) + ' + t·' + vecH(dir2)); }
+  ctx.res('Schnittgerade &nbsp;g: X = ' + vecH(pt) + ' + t·' + vecH(dir2));
+}
+
+/* ----- Abstand ----- */
+function rwDist(ctx, a, b) {
+  const t = (x) => x.t, k = t(a) + t(b);
+  if (k === 'ptpt') {
+    const A = rv(a.p, 3), B = rv(b.p, 3), w = vsub(B, A), q = lenH(w);
+    ctx.sect('Abstand zweier Punkte');
+    ctx.eq('d = |AB| = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)', 'Formel');
+    ctx.eq('AB = ' + vecH(B) + ' − ' + vecH(A) + ' = ' + vecH(w));
+    ctx.eq('d = ' + rt(w.map((x) => rpar(x) + sup(2)).join(' + ')) + ' = ' + rt(rH(vdot(w, w))) + ' = ' + q.h + (q.m === 1 ? '' : ' ≈ ' + dec4(q.v)));
+    ctx.res('Abstand &nbsp;d = ' + q.h + (q.m === 1 ? '' : ' ≈ ' + dec4(q.v)));
+  } else if (k === 'ptplane') {
+    const P = rv(a.p, 3), n = rv(b.n, 3), d = rv([b.d], 1)[0];
+    ctx.sect('Abstand Punkt – Ebene (Hessesche Normalform)');
+    ctx.eq('E: &nbsp;' + linH(n, G_NAMES) + ' = ' + rH(d) + ', &nbsp;P' + ptH(P));
+    ctx.eq('d = ' + fr('|n·P − d|', '|n|'), 'Formel');
+    const nP = vdot(n, P), num = rsub(nP, d), N = vdot(n, n), ln = lenH(n);
+    ctx.eq('n·P − d = ' + n.map((x, i) => rpar(x) + '·' + rpar(P[i])).join(' + ') + ' − ' + rpar(d) + ' = ' + rH(num));
+    ctx.eq('|n| = ' + rt(n.map((x) => rpar(x) + sup(2)).join(' + ')) + ' = ' + ln.h);
+    const q = quotRoot(rabs(num), N);
+    { const l1 = fr(rH(rabs(num)), ln.h); ctx.eq('d = ' + l1 + (l1 === q.h ? '' : ' = ' + q.h) + aprx(q.v)); }
+    ctx.res('Abstand &nbsp;d = ' + q.h + aprx(q.v) + (rz(num) ? ' &nbsp;(P liegt in der Ebene)' : ''));
+  } else if (k === 'ptline') {
+    const P = rv(a.p, 3), A = rv(b.p, 3), u = rv(b.d, 3);
+    ctx.sect('Abstand Punkt – Gerade');
+    setLine(ctx, 'g', A, u, 't'); ctx.eq('P' + ptH(P));
+    ctx.eq('d = ' + fr('|AP × u|', '|u|'), 'Formel mit dem Kreuzprodukt');
+    const w = vsub(P, A), c = vcross(w, u);
+    ctx.eq('AP = ' + vecH(P) + ' − ' + vecH(A) + ' = ' + vecH(w));
+    ctx.eq('AP × u = ' + vecH(w) + ' × ' + vecH(u) + ' = ' + vecH(c));
+    const lc = lenH(c), lu = lenH(u);
+    ctx.eq('|AP × u| = ' + lc.h + ', &nbsp;|u| = ' + lu.h);
+    const cc = vdot(c, c), uu = vdot(u, u), s = sqrtR(rdiv(cc, uu)), v = Math.sqrt(rf(cc) / rf(uu));
+    const exact = s.m === 1 ? rH(s.c) : radH(s.c, s.m);
+    ctx.eq('d = ' + fr(lc.h, lu.h) + ' = ' + exact + (s.m === 1 ? '' : ' ≈ ' + dec4(v)));
+    ctx.res('Abstand &nbsp;d = ' + exact + aprx(v));
+  } else if (k === 'lineline') {
+    const P = rv(a.p, 3), u = rv(a.d, 3), Q = rv(b.p, 3), v = rv(b.d, 3);
+    ctx.sect('Abstand zweier Geraden');
+    setLine(ctx, 'g', P, u, 's'); setLine(ctx, 'h', Q, v, 't');
+    const c = vcross(u, v);
+    if (vzero(c)) {
+      ctx.txt('Die Richtungsvektoren sind Vielfache voneinander: Die Geraden sind <b>parallel</b>. Der Abstand ist der Abstand des Punktes Q von g.');
+      return rwDist(ctx, { t: 'pt', p: b.p }, { t: 'line', p: a.p, d: a.d });
+    }
+    ctx.txt('Die Geraden sind nicht parallel. Sie sind windschief, wenn sie sich nicht schneiden. Der Abstand ist dann die Länge der Projektion von PQ auf den Normalenvektor n = u × v:');
+    ctx.eq('d = ' + fr('|PQ · n|', '|n|') + ', &nbsp;n = u × v', 'Formel');
+    const w = vsub(Q, P);
+    ctx.eq('n = ' + vecH(u) + ' × ' + vecH(v) + ' = ' + vecH(c));
+    ctx.eq('PQ = ' + vecH(w));
+    const wn = vdot(w, c), N = vdot(c, c), ln = lenH(c);
+    ctx.eq('PQ · n = ' + w.map((x, i) => rpar(x) + '·' + rpar(c[i])).join(' + ') + ' = ' + rH(wn) + ', &nbsp;|n| = ' + ln.h);
+    const q = quotRoot(rabs(wn), N);
+    { const l1 = fr(rH(rabs(wn)), ln.h); ctx.eq('d = ' + l1 + (l1 === q.h ? '' : ' = ' + q.h) + aprx(q.v)); }
+    ctx.res('Abstand &nbsp;d = ' + q.h + aprx(q.v) + (rz(wn) ? ' &nbsp;(die Geraden schneiden sich)' : ''));
+  } else if (k === 'lineplane') {
+    const P = rv(a.p, 3), u = rv(a.d, 3), n = rv(b.n, 3);
+    ctx.sect('Abstand Gerade – Ebene');
+    ctx.eq('n·u = ' + rH(vdot(n, u)));
+    if (!rz(vdot(n, u))) { ctx.res('n·u ≠ 0: Die Gerade schneidet die Ebene. Der Abstand ist <b>0</b>.'); return; }
+    ctx.txt('n·u = 0: Die Gerade ist parallel zur Ebene. Der Abstand ist der Abstand des Aufpunkts P von der Ebene.');
+    rwDist(ctx, { t: 'pt', p: a.p }, b);
+  } else if (k === 'planeplane') {
+    const n1 = rv(a.n, 3), n2 = rv(b.n, 3);
+    ctx.sect('Abstand Ebene – Ebene');
+    if (!vzero(vcross(n1, n2))) { ctx.res('Die Ebenen sind nicht parallel und schneiden sich. Der Abstand ist <b>0</b>.'); return; }
+    const d1 = rv([a.d], 1)[0], P = vscale(n1, rdiv(d1, vdot(n1, n1)));
+    ctx.txt('Die Ebenen sind parallel. Man wählt einen Punkt auf E₁ und bestimmt dessen Abstand zu E₂.');
+    ctx.eq('P = ' + vecH(P) + ' liegt auf E₁');
+    rwDist(ctx, { t: 'pt', p: P.map(rf) }, b);
+  }
+}
+
+/* ----- Winkel ----- */
+function rwAngle(ctx, a, b) {
+  const k = a.t + b.t, dv = (x) => rv(x.d, 3), nv = (x) => rv(x.n, 3);
+  const va = a.t === 'line' ? dv(a) : nv(a), vb = b.t === 'line' ? dv(b) : nv(b);
+  const nm = (x) => (x.t === 'line' ? 'u' : 'n');
+  const dotv = vdot(va, vb), la = lenH(va), lb = lenH(vb);
+  const sinForm = k === 'lineplane';
+  ctx.sect('Schnittwinkel');
+  ctx.txt(k === 'lineline' ? 'Winkel zwischen zwei Geraden: Der Betrag im Zähler sorgt dafür, dass der spitze Winkel herauskommt.' : sinForm ? 'Winkel zwischen Gerade und Ebene: Man nimmt den Richtungsvektor u der Geraden und den Normalenvektor n der Ebene, dabei kommt der Sinus vor.' : 'Winkel zwischen zwei Ebenen: Das ist der Winkel zwischen den Normalenvektoren.');
+  ctx.eq((sinForm ? 'sin φ' : 'cos φ') + ' = ' + fr('|' + nm(a) + ' · ' + nm(b) + '|', '|' + nm(a) + '|·|' + nm(b) + '|'), 'Formel');
+  ctx.eq(nm(a) + ' = ' + vecH(va) + ', &nbsp;' + nm(b) + ' = ' + vecH(vb));
+  ctx.eq(nm(a) + ' · ' + nm(b) + ' = ' + va.map((x, i) => rpar(x) + '·' + rpar(vb[i])).join(' + ') + ' = ' + rH(dotv));
+  ctx.eq('|' + nm(a) + '| = ' + la.h + ', &nbsp;|' + nm(b) + '| = ' + lb.h);
+  const val = Math.abs(rf(dotv)) / (la.v * lb.v), ang = Math.asin(1) - Math.asin(Math.min(1, val)) ;
+  const phi = (sinForm ? Math.asin(Math.min(1, val)) : Math.acos(Math.min(1, val))) * 180 / Math.PI;
+  ctx.eq((sinForm ? 'sin φ' : 'cos φ') + ' = ' + fr(rH(rabs(dotv)), la.h + '·' + lb.h) + ' ≈ ' + dec4(val));
+  ctx.eq('φ = ' + (sinForm ? 'sin⁻¹' : 'cos⁻¹') + '(' + dec4(val) + ') ≈ ' + dec4(phi) + '°', 'Taschenrechner im DEG-Modus');
+  ctx.res('Winkel &nbsp;φ ≈ ' + dec4(phi) + '°');
+}
+
+
+/* ----- Spurpunkte und Spurgeraden ----- */
+function rwSpurP(ctx, a) {
+  if (a.t === 'plane') {
+    const n = rv(a.n, 3), d = rv([a.d], 1)[0];
+    ctx.sect('Gegeben'); ctx.eq('E: &nbsp;' + linH(n, G_NAMES) + ' = ' + rH(d));
+    ctx.txt('Spurpunkte einer Ebene sind ihre Schnittpunkte mit den Koordinatenachsen. Auf der x-Achse ist y = 0 und z = 0 (entsprechend bei den anderen).');
+    const out = [];
+    [0, 1, 2].forEach((i) => {
+      const v = G_NAMES[i], o = [0, 1, 2].filter((k) => k !== i).map((k) => G_NAMES[k]);
+      ctx.sect('Spurpunkt S' + v + ' (' + o[0] + ' = 0, ' + o[1] + ' = 0)');
+      if (rz(n[i])) { ctx.txt('Der Koeffizient von ' + v + ' ist 0: Die Ebene verläuft parallel zur ' + v + '-Achse. Es gibt keinen Spurpunkt S' + v + '.'); return; }
+      ctx.eq(rH(n[i]) + '·' + v + ' = ' + rH(d), o[0] + ' = 0 und ' + o[1] + ' = 0 einsetzen');
+      const val = rdiv(d, n[i]); ctx.eq(v + ' = ' + rH(val), req(n[i], R1) ? '' : '| : ' + rpar(n[i]));
+      const p = [R0, R0, R0]; p[i] = val; out.push('S' + v + ptH(p));
+    });
+    ctx.res(out.length ? out.join(',&nbsp;&nbsp; ') : 'Keine Spurpunkte.');
+    return;
+  }
+  const P = rv(a.p, 3), u = rv(a.d, 3);
+  ctx.sect('Gegeben'); setLine(ctx, 'g', P, u, 't');
+  ctx.txt('Spurpunkte einer Geraden sind ihre Durchstoßpunkte durch die Koordinatenebenen. In der xy-Ebene ist z = 0, in der xz-Ebene y = 0, in der yz-Ebene x = 0.');
+  const out = [];
+  [[2, 'xy', 'z'], [1, 'xz', 'y'], [0, 'yz', 'x']].forEach(([i, nm, v]) => {
+    ctx.sect('Spurpunkt S' + nm + ' (' + v + ' = 0)');
+    ctx.eq(v + ' = ' + polyH([P[i], u[i]], 't') + ' = 0', v + '-Koordinate der Geraden gleich 0 setzen');
+    if (rz(u[i])) { ctx.txt(rz(P[i]) ? 'Die Gerade liegt in der ' + nm + '-Ebene.' : 'Der Faktor vor t ist 0, die Gleichung hat keine Lösung: Die Gerade ist parallel zur ' + nm + '-Ebene. Es gibt keinen Spurpunkt S' + nm + '.'); return; }
+    const t = rdiv(rneg(P[i]), u[i]);
+    ctx.eq('t = ' + rH(t), rz(P[i]) ? '| : ' + rpar(u[i]) : opSub(P[i]) + ', | : ' + rpar(u[i]));
+    const S = vadd(P, vscale(u, t));
+    ctx.eq('S' + nm + ' = ' + vecH(P) + ' + ' + rpar(t) + '·' + vecH(u) + ' = ' + vecH(S));
+    out.push('S' + nm + ptH(S));
+  });
+  ctx.res(out.length ? out.join(',&nbsp;&nbsp; ') : 'Keine Spurpunkte.');
+}
+function rwSpurG(ctx, a) {
+  const n = rv(a.n, 3), d = rv([a.d], 1)[0];
+  ctx.sect('Gegeben'); ctx.eq('E: &nbsp;' + linH(n, G_NAMES) + ' = ' + rH(d));
+  ctx.txt('Spurgeraden sind die Schnittgeraden der Ebene mit den Koordinatenebenen. In der xy-Ebene ist z = 0, in der xz-Ebene y = 0, in der yz-Ebene x = 0.');
+  const out = [];
+  [[2, 'xy'], [1, 'xz'], [0, 'yz']].forEach(([i, nm]) => {
+    const v = G_NAMES[i], o = [0, 1, 2].filter((k) => k !== i);
+    ctx.sect('Spurgerade s' + nm + ' (' + v + ' = 0)');
+    const c1 = n[o[0]], c2 = n[o[1]], na = G_NAMES[o[0]], nb = G_NAMES[o[1]];
+    ctx.eq(linH([c1, c2], [na, nb]) + ' = ' + rH(d), v + ' = 0 einsetzen');
+    if (rz(c1) && rz(c2)) { ctx.txt('Die Ebene ist parallel zur ' + nm + '-Ebene. Es gibt keine Spurgerade.'); return; }
+    // Aufpunkt und Richtung
+    const dir = [R0, R0, R0], P = [R0, R0, R0];
+    dir[o[0]] = c2; dir[o[1]] = rneg(c1);
+    if (!rz(c2)) { ctx.txt('Setze ' + na + ' = 0 für einen Punkt auf der Geraden:'); ctx.eq(rH(c2) + '·' + nb + ' = ' + rH(d), na + ' = 0'); P[o[1]] = rdiv(d, c2); ctx.eq(nb + ' = ' + rH(P[o[1]])); }
+    else { ctx.txt('Setze ' + nb + ' = 0 für einen Punkt auf der Geraden:'); ctx.eq(rH(c1) + '·' + na + ' = ' + rH(d), nb + ' = 0'); P[o[0]] = rdiv(d, c1); ctx.eq(na + ' = ' + rH(P[o[0]])); }
+    ctx.txt('Die Richtung ergibt sich aus den Koeffizienten: Ein Vektor, der senkrecht zu (' + rH(c1) + ' | ' + rH(c2) + ') ist, ist (' + rH(c2) + ' | ' + rH(rneg(c1)) + ').');
+    const nr = normRow([...dir, R0]), dd = nr.row.slice(0, 3);
+    ctx.eq('s' + nm + ': &nbsp;X = ' + vecH(P) + ' + t·' + vecH(dd));
+    out.push('s' + nm + ': X = ' + vecH(P) + ' + t·' + vecH(dd));
+  });
+  ctx.res(out.length ? out.join('<br>') : 'Keine Spurgeraden.');
+}
+
+/* Einstieg aus der Engine: {op, a, b} mit a, b = {t:'pt'|'line'|'plane', p, d, n} */
+function solve3D(rw, opts = {}) {
+  const ctx = mkCtx(Object.assign({}, opts, { v: 'x' })), a = rw.a, b = rw.b;
+  const dim = [a, b].every((o) => (o.p ? Math.abs(o.p[2]) < 1e-12 : true) && (o.d && o.t === 'line' ? Math.abs(o.d[2]) < 1e-12 : true) && o.t !== 'plane') ? 2 : 3;
+  if (rw.op === 'schnitt') {
+    const k = a.t + b.t;
+    if (k === 'lineline') rwLineLine(ctx, a, b, dim);
+    else if (k === 'lineplane') rwLinePlane(ctx, a, b);
+    else if (k === 'planeline') rwLinePlane(ctx, b, a);
+    else if (k === 'planeplane') rwPlanePlane(ctx, a, b);
+    else err('Für diese Kombination gibt es noch keinen Rechenweg.');
+  } else if (rw.op === 'abstand') {
+    rwDist(ctx, a, b);
+  } else if (rw.op === 'spurp') {
+    rwSpurP(ctx, a);
+  } else if (rw.op === 'spurg') {
+    rwSpurG(ctx, a);
+  } else if (rw.op === 'winkel') {
+    rwAngle(ctx, a, b);
+  }
+  return { steps: ctx.steps, sols: [], v: 'x' };
+}
+
+return { solve3D, solveAnalysis, solveText, strip, ah, polyH, a2p, a2r, R, toR, rH, finish, solveEq, mkCtx, solvePolyZero };
+})();
+
+/*SOLVER_END*/
+root.Geo = { solver: Solver, runRw: (rw, opts) => (rw.kind === 'geo3' ? Solver.solve3D(rw, opts) : rw.kind === 'text' ? Solver.solveText(rw.src, Object.assign({}, rw.opts, opts), rw.scope) : Solver.solveAnalysis(rw.kind, rw.asts, opts, undefined, rw.names)), evaluateAll, V, describe, exact, num, dec, pt, planeEq };
 if (typeof module !== 'undefined') module.exports = root.Geo;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2231,7 +3925,7 @@ const EX2 = [
   { name: 'Ungleichung', lines: ['y > x^2 - 2', 'y < 2'] },
 ];
 const START = { '2d': ['x² - 2', 'g: y = x + 1', 'Schnittpunkte(f, g)', 'Extremum(f)'], '3d': EX3[0].lines };
-const DEFAULTS = { grid: true, axes: true, numbers: true, coords: false, ortho: false, auto: true, range: 6, side: 400, collapsed: false };
+const DEFAULTS = { grid: true, axes: true, numbers: true, coords: false, ortho: false, auto: true, range: 6, side: 400, collapsed: false, quad: 'mitternacht', angle: 'rad', more: false, draw: false };
 const mkRows = (lines) => lines.map((t, k) => ({ text: t, color: k % PALETTE.length, hidden: false }));
 let state = { mode: '3d', rows: [], settings: { ...DEFAULTS }, notes: [], stash: {} };
 const hist = [];
@@ -3154,7 +4848,13 @@ function evaluate() {
     else if (res.info && res.info.length) { m.className = 'msg ok'; m.textContent = res.slider ? '' : res.info.join('\n'); }
     else { m.className = 'msg'; m.textContent = ''; }
     sliderUI(i, res);
+    if (!res.error && res.rw && res.rw.length) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rwb'; b.textContent = 'Rechenweg';
+      b.onclick = () => rwOpen({ rw: res.rw[0], row: i });
+      const wrap = document.createElement('div'); wrap.appendChild(b); m.appendChild(wrap);
+    }
   });
+  rwRefresh();
   if (state.settings.auto) {
     const need = niceRange(contentExtent());
     for (let g = 0; g < 60 && wantR() < need; g++) dist *= 1.25;
@@ -3574,6 +5274,62 @@ function drawCons(ctx, w, h) {
   ctx.restore();
 }
 
+
+/* ---------- Ansicht / Zeichnen ein-/ausblenden ---------- */
+(function () {
+  const st = document.querySelector('.stage'), b = $('#t-more'), d = $('#t-draw');
+  const apply = () => {
+    st.classList.toggle('min', !state.settings.more); st.classList.toggle('min2', !state.settings.draw);
+    b.setAttribute('aria-pressed', String(!!state.settings.more)); b.textContent = state.settings.more ? 'Ansicht ▴' : 'Ansicht ▾';
+    d.setAttribute('aria-pressed', String(!!state.settings.draw)); d.textContent = state.settings.draw ? 'Zeichnen ▴' : 'Zeichnen ▾';
+  };
+  b.onclick = () => { state.settings.more = !state.settings.more; apply(); save(); resize(); };
+  d.onclick = () => { state.settings.draw = !state.settings.draw; apply(); save(); resize(); };
+  apply();
+})();
+
+/* ---------- Rechenweg ---------- */
+let rwCur = null;
+const rwEl = $('#rw'), rwBody = $('#rw-b');
+function rwRender() {
+  if (!rwCur || rwEl.hidden) return;
+  $('#rw-t').textContent = rwCur.rw.title || 'Gleichungslöser';
+  rwBody.innerHTML = '';
+  let out;
+  try { out = G.runRw(rwCur.rw, { quad: state.settings.quad, angle: state.settings.angle }); }
+  catch (e) { const d = document.createElement('div'); d.className = 'err'; d.textContent = e && e.message ? e.message : 'Der Rechenweg konnte nicht erstellt werden.'; rwBody.appendChild(d); return; }
+  const frag = document.createDocumentFragment();
+  out.steps.forEach((s) => {
+    let n;
+    if (s.k === 'sect') { n = document.createElement('h4'); n.innerHTML = s.h; }
+    else if (s.k === 'eq') { n = document.createElement('div'); n.className = 'eq'; const m = document.createElement('span'); m.className = 'm'; m.innerHTML = s.h; n.appendChild(m); if (s.why) { const w = document.createElement('span'); w.className = 'w'; w.innerHTML = s.why; n.appendChild(w); } }
+    else if (s.k === 'pre') { n = document.createElement('pre'); n.textContent = s.h.replace(/<[^>]+>/g, ''); }
+    else if (s.k === 'res') { n = document.createElement('div'); n.className = 'res'; n.innerHTML = s.h; }
+    else { n = document.createElement('p'); n.innerHTML = s.h; }
+    frag.appendChild(n);
+  });
+  rwBody.appendChild(frag);
+}
+function rwOpen(cur) { rwCur = cur; rwEl.hidden = false; $('#t-rw').setAttribute('aria-pressed', 'true'); rwRender(); rwBody.scrollTop = 0; }
+function rwRefresh() {
+  if (!rwCur || rwEl.hidden) return;
+  if (rwCur.row !== undefined) { const r = results[rwCur.row]; if (r && !r.error && r.rw && r.rw.length) rwCur = { rw: r.rw[0], row: rwCur.row }; else return; }
+  rwRender();
+}
+function rwHint() { rwBody.innerHTML = '<div class="hint">Gleichung oben eingeben und „Lösen“ drücken, z. B. x² − 3x = 4 oder sin(x) = 0,5. Unter Zeilen mit Schnittpunkte, NST, Extremum oder WP gibt es außerdem „Rechenweg“. In der Eingabespalte geht auch <code>Löse(x²-3x=4)</code>.</div>'; }
+$('#t-rw').onclick = () => { if (rwEl.hidden) { rwCur = null; rwEl.hidden = false; $('#t-rw').setAttribute('aria-pressed', 'true'); $('#rw-t').textContent = 'Gleichungslöser'; $('#rw-in').value = ''; rwHint(); $('#rw-in').focus(); } else { rwEl.hidden = true; $('#t-rw').setAttribute('aria-pressed', 'false'); } };
+$('#rw-x').onclick = () => { rwEl.hidden = true; $('#t-rw').setAttribute('aria-pressed', 'false'); };
+$('#rw-quad').value = state.settings.quad; $('#rw-ang').value = state.settings.angle;
+$('#rw-quad').onchange = (e) => { state.settings.quad = e.target.value; save(); rwRender(); };
+$('#rw-ang').onchange = (e) => { state.settings.angle = e.target.value; save(); rwRender(); };
+$('#rw-form').onsubmit = (e) => { e.preventDefault(); const v = $('#rw-in').value.trim(); if (v) rwOpen({ rw: { kind: 'text', title: 'Gleichung lösen', src: v, opts: {}, scope: new Map() } }); };
+(function () { // Fenster verschieben
+  const h = $('#rw-h'); let d = null;
+  h.addEventListener('pointerdown', (e) => { if (e.target.closest('select,button')) return; const r = rwEl.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top }; h.setPointerCapture(e.pointerId); });
+  h.addEventListener('pointermove', (e) => { if (!d) return; rwEl.style.left = Math.max(0, Math.min(innerWidth - 80, e.clientX - d.dx)) + 'px'; rwEl.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - d.dy)) + 'px'; rwEl.style.right = 'auto'; rwEl.style.bottom = 'auto'; });
+  h.addEventListener('pointerup', () => { d = null; });
+})();
+
 /* ---------- Kurzanleitung ---------- */
 (function () {
   const bg = $('#guide-bg'); if (!bg) return;
@@ -3596,4 +5352,5 @@ window.__geo3d = { zoomAxes, get YS() { return YS; }, evaluate, switchMode, get 
 })();
 
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update&&r.update();}).catch(function(){});var rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(rl||!window.__geoHadSW)return;rl=true;location.reload();});window.__geoHadSW=!!navigator.serviceWorker.controller;});}</script></body></html>
+</body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update&&r.update();}).catch(function(){});var rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(rl||!window.__geoHadSW)return;rl=true;location.reload();});window.__geoHadSW=!!navigator.serviceWorker.controller;});}</script>
