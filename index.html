@@ -280,7 +280,7 @@ html { -webkit-text-size-adjust: 100%; }
         <dt>Strecke(A, B)</dt><dd>Strecke mit Länge</dd>
         <dt>Kugel(M, r)</dt><dd>Kugel, auch Kugel(M, P)</dd>
         <dt>Schnitt(a, b)</dt><dd>Gerade, Ebene, Kugel untereinander</dd>
-        <dt>Abstand(a, b)</dt><dd>Punkt, Gerade, Ebene</dd>
+        <dt>Abstand(a, b)</dt><dd>Punkt, Gerade, Ebene, Kugel</dd>
         <dt>Winkel(a, b)</dt><dd>Gerade, Ebene, Vektoren; Winkel(A, B, C) bei B</dd>
         <dt>Spurpunkte(g) · Spurpunkte(E)</dt><dd>Durchstoßpunkte einer Geraden durch die Koordinatenebenen bzw. Achsenschnittpunkte einer Ebene</dd><dt>Spurgeraden(E)</dt><dd>Schnittgeraden der Ebene mit den drei Koordinatenebenen</dd><dt>Lot(P, g)</dt><dd>Lotfußpunkt auf Gerade oder Ebene</dd>
         <dt>Spiegelung(P, X)</dt><dd>Spiegelpunkt an Punkt, Gerade, Ebene</dd>
@@ -298,7 +298,7 @@ html { -webkit-text-size-adjust: 100%; }
         <dt>Prisma(A, B, C, …, w)</dt><dd>Grundfläche und Vektor w</dd>
         <dt>Volumen(K), Flaeche(K)</dt><dd>Volumen, Oberfläche, Flächeninhalt</dd>
       </dl>
-      <p class="ver">Geo3D <span id="ver">Version 30 · 19.12.2026</span> · <a href="#" id="open-news">Neuigkeiten</a></p>
+      <p class="ver">Geo3D <span id="ver">Version 31 · 27.12.2026</span> · <a href="#" id="open-news">Neuigkeiten</a></p>
     </details>
     <div class="grip" id="grip" role="separator" aria-orientation="vertical" title="Breite ändern (ziehen)"></div>
   </aside>
@@ -526,7 +526,7 @@ function exact(x) {
       let out = 1, rest = n;
       for (let i = 2; i * i <= rest; i++) while (rest % (i * i) === 0) { rest /= i * i; out *= i; }
       const k = gcd(out, d); let a = out / k, b = d / k;
-      if (rest > 1 && Math.abs((x < 0 ? -1 : 1) * out * Math.sqrt(rest) / d - x) < 1e-9 * Math.max(1, Math.abs(x))) {
+      if (rest > 1 && Math.abs((x < 0 ? -1 : 1) * out * Math.sqrt(rest) / d - x) < 1e-12 * Math.max(1, Math.abs(x))) {
         const s = (x < 0 ? '-' : '') + (a === 1 ? '' : a) + '√' + rest + (b === 1 ? '' : '/' + b);
         return s + ' ≈ ' + dec(x);
       }
@@ -637,6 +637,21 @@ class Parser {
   peek() { return this.tk[this.i]; }
   next() { return this.tk[this.i++]; }
   isOp(v) { const t = this.peek(); return !!t && t.t === 'o' && t.v === v; }
+  /* Scharparameter wie a oder k: bekommt einen Regler, wenn der Name nirgends sonst festgelegt wird */
+  famLetter(n) { const rs = this.ctx.scope.reserved; return PARAM_LETTERS.includes(n) && !(rs && rs.has(n)); }
+  /* X = (0,0,a) + t*(1,1,1): t steht außerhalb der Klammern und ist der Geradenparameter, a nur innen und ist ein Scharparameter */
+  inTuple(k) {
+    if (!this.depthOf) {
+      const D = this.depthOf = [], open = [];
+      this.tk.forEach((t, i) => {
+        if (t.t === 'o' && '([<'.includes(t.v)) open.push({ i, comma: false });
+        else if (t.t === 'o' && ')]>'.includes(t.v)) { const o = open.pop(); if (o && o.comma) for (let j = o.i; j <= i; j++) D[j] = true; }
+        else if (t.t === 'o' && (t.v === ',' || t.v === ';') && open.length) open[open.length - 1].comma = true;
+      });
+      this.outer = new Set(this.tk.filter((t, i) => t.t === 'i' && !D[i] && /^[a-zα-ω]$/.test(t.v) && !this.ctx.scope.has(t.v)).map((t) => t.v));
+    }
+    return !!this.depthOf[k] && this.outer.size > 0 && !this.outer.has(this.tk[k].v);
+  }
   parse() {
     const v = this.addsub();
     if (this.i < this.tk.length) err(`Unerwartetes Zeichen „${this.peek().v}“`);
@@ -737,6 +752,13 @@ class Parser {
       if (name === 'x' || name === 'y' || name === 'z') return { k: 's', c: 0, p: { [name]: 1 } };
       if (name === 'X') return { k: 'v', v: [0, 0, 0], p: { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }, kind: 'P' };
     }
+    if (this.ctx.mode === 'coord' && MODE === '3d' && this.famLetter(name)) { this.ctx.missing.add(name); return 1; }
+    if (this.ctx.mode === 'coord' && MODE === '3d' && /^[a-zα-ω][xyz]$/.test(name)) { // ax, kz: Malpunkt weggelassen
+      const q = name[0], c = isNum(sc.get(q)) ? sc.get(q) : this.famLetter(q) ? (this.ctx.missing.add(q), 1) : null;
+      if (c !== null) return mul(c, { k: 's', c: 0, p: { [name[1]]: 1 } });
+    }
+    if (this.ctx.mode === 'param' && this.inTuple(this.i - 1) && sc.reserved && sc.reserved.has(name)) return err(`Unbekannter Name „${name}“`);
+    if (this.ctx.mode === 'param' && this.inTuple(this.i - 1) && this.famLetter(name)) { this.ctx.missing.add(name); return 1; }
     if (this.ctx.mode === 'param') { if (!/^[a-zα-ω]$/.test(name)) return err(`Unbekannter Name „${name}“`); return { k: 's', c: 0, p: { [name]: 1 } }; }
     if (name === 'x' || name === 'y' || name === 'z') return err('Für eine Ebene fehlt das Gleichheitszeichen, z. B. E: 2x + 3y = 6');
     return err(`Unbekannter Name „${name}“`);
@@ -923,6 +945,27 @@ function anchorOf(x) {
 function distPointLine(P, l) { return V.len(V.cross(V.sub(P, l.p), l.d)) / V.len(l.d); }
 function distPointPlane(P, pl) { return Math.abs(V.dot(pl.n, P) - pl.d) / V.len(pl.n); }
 
+/* Kugel: exakter Wert als Vielfaches von π, z. B. V = 4/3·π·r³ = 36π */
+function sphereNote(ctx, formula, c) { if (ctx && ctx.notes) ctx.notes.push(formula + (frac(c) ? ' = ' + (Math.abs(c - 1) < 1e-12 ? '' : num(c).includes('/') ? '(' + num(c) + ')·' : num(c)) + 'π' : '')); }
+/* Abstand eines Objekts von einer Kugel: Abstand zum Mittelpunkt d, dann mit dem Radius vergleichen */
+function abstandKugel(o, K, ctx) {
+  const note = (t) => { if (ctx && ctx.notes) ctx.notes.push(t); };
+  const pure = (x) => exact(x).split(' ≈')[0];
+  const ex = (v, p, q) => (exact(v).includes('√') || frac(v) || ![p, q].every((x) => frac(x) || exact(x).includes('√')) ? '' : ' = ' + pure(p) + ' - ' + pure(q)); // z. B. 3√3 - 3
+  const M = mkVec(K.m, 'P'), other = isSphere(o) ? mkVec(o.m, 'P') : o, d = abstand([other, M], null);
+  note('Abstand zum Mittelpunkt: d = ' + exact(d));
+  if (isSphere(o)) {
+    const R = o.r + K.r, D = Math.abs(o.r - K.r);
+    if (d > R + 1e-9) { note('Abstand = d - r₁ - r₂' + ex(d - R, d, R)); return d - R; }
+    if (d < D - 1e-9) { note('Eine Kugel liegt ganz in der anderen.'); return D - d; }
+    note('Die Kugeln schneiden oder berühren sich.'); return 0;
+  }
+  if (Math.abs(d - K.r) < 1e-9) { note(isVec(o) ? 'Der Punkt liegt auf der Kugel.' : 'Das Objekt berührt die Kugel.'); return 0; }
+  if (d > K.r) { note('Abstand = d - r' + ex(d - K.r, d, K.r)); return d - K.r; }
+  if (isVec(o)) { note('Der Punkt liegt in der Kugel: Abstand = r - d' + ex(K.r - d, K.r, d)); return K.r - d; }
+  note('Das Objekt schneidet die Kugel.'); return 0;
+}
+
 function abstand(args, ctx) {
   if (args.length !== 2) err('Abstand(a, b) braucht zwei Objekte');
   let [a, b] = args;
@@ -931,7 +974,8 @@ function abstand(args, ctx) {
   if (rank(a) < 3 && rank(b) < 3) pushRw(ctx, 'abstand', 'Abstand', a, b);
   if (isVec(a) && isG(b) && b.type === 'circle') return Math.abs(V.len(V.sub(cv(a), b.m)) - b.r);
   if (isVec(b) && isG(a) && a.type === 'circle') return Math.abs(V.len(V.sub(cv(b), a.m)) - a.r);
-  if (rank(a) === 3 || rank(b) === 3) err('Abstand: nur Punkte, Geraden und Ebenen');
+  if (isSphere(b) && (rank(a) < 3 || isSphere(a))) return abstandKugel(a, b, ctx);
+  if (rank(a) === 3 || rank(b) === 3) err('Abstand: nur Punkte, Geraden, Ebenen und Kugeln');
   if (isVec(a) && isVec(b)) return V.len(V.sub(cv(a), cv(b)));
   if (isVec(a) && isLineLike(b)) return distPointLine(cv(a), lineOf(b));
   if (isVec(a) && isPlane(b)) return distPointPlane(cv(a), b);
@@ -1211,21 +1255,23 @@ const FUNCS = {
     const P = cv(a[0]), F = foot(P, a[1]);
     return mkVec(V.sub(V.mul(F, 2), P), 'P');
   },
-  flaeche(a) {
+  flaeche(a, ctx) {
     if (a.length === 1 && isG(a[0])) {
       if (a[0].type === 'polygon') return polyArea(a[0].pts);
       if (a[0].type === 'solid') return a[0].area;
+      if (a[0].type === 'sphere') { sphereNote(ctx, 'O = 4·π·r²', 4 * a[0].r ** 2); return 4 * Math.PI * a[0].r ** 2; }
     }
     if (a.length >= 3 && a.every(isVec)) return polyArea(a.map((x) => cv(x)));
-    return err('Flaeche(Polygon/Körper) oder Flaeche(A, B, C, …)');
+    return err('Flaeche(Polygon/Körper/Kugel) oder Flaeche(A, B, C, …)');
   },
-  volumen(a) {
+  volumen(a, ctx) {
+    if (a.length === 1 && isG(a[0]) && a[0].type === 'sphere') { sphereNote(ctx, 'V = 4/3·π·r³', (4 / 3) * a[0].r ** 3); return (4 / 3) * Math.PI * a[0].r ** 3; }
     if (a.length === 1 && isG(a[0]) && a[0].type === 'solid') return a[0].volume;
     if (a.length === 4 && a.every(isVec)) {
       const [A, B, C, D] = a.map((x) => cv(x));
       return Math.abs(V.dot(V.sub(B, A), V.cross(V.sub(C, A), V.sub(D, A)))) / 6;
     }
-    return err('Volumen(Körper) oder Volumen(A, B, C, D)');
+    return err('Volumen(Körper/Kugel) oder Volumen(A, B, C, D)');
   },
 };
 
@@ -2287,7 +2333,10 @@ function evalLine(src, scope) {
       try {
         const L = new Parser(lhs, ctx).parse(), R = new Parser(rhs, ctx).parse();
         value = fromCoord(sub(L, R));
-      } catch (e) {
+      } catch (e0) {
+        // Buchstabe war doch kein Scharparameter (z. B. n in n*(X - A) = 0 ohne n): alte Meldung zeigen
+        const e = e0 instanceof GeoError && ctx.missing.size ? new GeoError('Unbekannter Name „' + [...ctx.missing][0] + '“') : e0;
+        ctx.missing.clear();
         if (e instanceof GeoError && (lhs === 'y' || lhs === 'z')) {
           try { return makeFunc(name, lhs === 'z', rhs, ctx); } catch (e2) { if (!(MODE === '2d' && lhs === 'y' && e2 instanceof GeoError)) throw e2; }
         }
@@ -6265,8 +6314,9 @@ $('#rw-form').onsubmit = (e) => { e.preventDefault(); const v = $('#rw-in').valu
 
 
 /* ---------- Neuigkeiten nach Updates ---------- */
-const APP_V = +'30';
+const APP_V = +'31';
 const CHANGES = [
+  { v: 31, d: '27.12.2026', items: ['Ebenen und Geraden mit Parameter: Tippt man z. B. E: a·x + y + z = 4 oder g: X = (0, 0, a) + t·(1, 1, 1), kommt der Regler für a jetzt automatisch.', 'Kugeln: Volumen(K), Flaeche(K) und Abstand(P, K) funktionieren jetzt, auch der Abstand von einer Geraden, einer Ebene oder einer zweiten Kugel.'] },
   { v: 30, d: '19.12.2026', items: ['Geraden in Parameterform gehen jetzt auch so, wie man sie im Heft schreibt: mit kleinem x oder Vektorpfeil und mit Punkten wie (1|2|3), z. B. g: x = (1|2|3) + t·(1|0|2).'] },
   { v: 29, d: '19.12.2026', items: ['Sprachen: Oben rechts gibt es jetzt einen Knopf für die Sprache. Geo3D gibt es auf Deutsch, Englisch, Französisch und Spanisch. Befehle kann man auch in der gewählten Sprache eintippen, z. B. Intersect(g, E) oder Distancia(P, E).'] },
   { v: 28, d: '12.12.2026', items: ['Kurvendiskussion(f) hat jetzt einen Rechenweg: Definitionsmenge, Polstellen, Symmetrie, Verhalten im Unendlichen, Ableitungen, Nullstellen, Extrem- und Wendepunkte, Monotonie und eine Zusammenfassung.', 'Im Rechenweg-Fenster gibt es „Als PDF / drucken“ und „Arbeitsblatt mit Graph“ (PDF mit Graph und Rechenweg, auch zum Ausdrucken).', 'Nach jedem Update zeigt die App, was neu ist (dieses Fenster).'] },
@@ -6370,7 +6420,7 @@ const UI = [
 ['Strecke mit Länge', 'Segment with length', 'Segment avec longueur', 'Segmento con longitud'],
 ['Kugel, auch Kugel(M, P)', 'Sphere, also Sphere(M, P)', 'Sphère, aussi Sphere(M, P)', 'Esfera, también Esfera(M, P)'],
 ['Gerade, Ebene, Kugel untereinander', 'Lines, planes, spheres with each other', 'Droites, plans, sphères entre eux', 'Rectas, planos, esferas entre sí'],
-['Punkt, Gerade, Ebene', 'Point, line, plane', 'Point, droite, plan', 'Punto, recta, plano'],
+['Punkt, Gerade, Ebene, Kugel', 'Point, line, plane, sphere', 'Point, droite, plan, sphère', 'Punto, recta, plano, esfera'],
 ['Gerade, Ebene, Vektoren; Winkel(A, B, C) bei B', 'Lines, planes, vectors; Angle(A, B, C) at B', 'Droites, plans, vecteurs ; Angle(A, B, C) en B', 'Rectas, planos, vectores; Angulo(A, B, C) en B'],
 ['Durchstoßpunkte einer Geraden durch die Koordinatenebenen bzw. Achsenschnittpunkte einer Ebene', 'Points where a line crosses the coordinate planes, or where a plane meets the axes', 'Points où une droite traverse les plans de coordonnées, ou intersections d’un plan avec les axes', 'Puntos donde una recta corta los planos coordenados, o cortes de un plano con los ejes'],
 ['Schnittgeraden der Ebene mit den drei Koordinatenebenen', 'Lines where the plane meets the three coordinate planes', 'Droites d’intersection du plan avec les trois plans de coordonnées', 'Rectas de corte del plano con los tres planos coordenados'],
@@ -6612,6 +6662,8 @@ const UI = [
 ['Ellipse, Parabel', 'Ellipse, parabola', 'Ellipse, parabole', 'Elipse, parábola'],
 ['Ungleichung', 'Inequality', 'Inéquation', 'Inecuación'],
 /* Neuigkeiten */
+['Ebenen und Geraden mit Parameter: Tippt man z. B. E: a·x + y + z = 4 oder g: X = (0, 0, a) + t·(1, 1, 1), kommt der Regler für a jetzt automatisch.', 'Planes and lines with a parameter: type e.g. E: a·x + y + z = 4 or g: X = (0, 0, a) + t·(1, 1, 1) and the slider for a now appears automatically.', 'Plans et droites avec paramètre : tapez p. ex. E: a·x + y + z = 4 ou g: X = (0, 0, a) + t·(1, 1, 1), le curseur pour a apparaît maintenant automatiquement.', 'Planos y rectas con parámetro: escribe p. ej. E: a·x + y + z = 4 o g: X = (0, 0, a) + t·(1, 1, 1) y el deslizador para a aparece automáticamente.'],
+['Kugeln: Volumen(K), Flaeche(K) und Abstand(P, K) funktionieren jetzt, auch der Abstand von einer Geraden, einer Ebene oder einer zweiten Kugel.', 'Spheres: the volume, the surface area and the distance from a point to a sphere now work, as do distances from a line, a plane or a second sphere.', 'Sphères : le volume, l’aire et la distance d’un point à une sphère fonctionnent maintenant, ainsi que la distance d’une droite, d’un plan ou d’une autre sphère.', 'Esferas: ya funcionan el volumen, la superficie y la distancia de un punto a una esfera, y también la distancia desde una recta, un plano u otra esfera.'],
 ['Geraden in Parameterform gehen jetzt auch so, wie man sie im Heft schreibt: mit kleinem x oder Vektorpfeil und mit Punkten wie (1|2|3), z. B. g: x = (1|2|3) + t·(1|0|2).', 'Lines in parametric form can now be typed as in your notebook: with a lowercase x or vector arrow and points like (1|2|3), e.g. g: x = (1|2|3) + t·(1|0|2).', 'Les droites en représentation paramétrique s’écrivent maintenant comme dans le cahier : avec un x minuscule ou une flèche et des points comme (1|2|3), p. ex. g: x = (1|2|3) + t·(1|0|2).', 'Las rectas en forma paramétrica se escriben ahora como en el cuaderno: con x minúscula o flecha y puntos como (1|2|3), p. ej. g: x = (1|2|3) + t·(1|0|2).'],
 ['Sprachen: Oben rechts gibt es jetzt einen Knopf für die Sprache. Geo3D gibt es auf Deutsch, Englisch, Französisch und Spanisch. Befehle kann man auch in der gewählten Sprache eintippen, z. B. Intersect(g, E) oder Distancia(P, E).', 'Languages: a new button at the top right switches the language. Geo3D is available in German, English, French and Spanish. Commands can also be typed in the chosen language, e.g. Intersect(g, E) or Distancia(P, E).', 'Langues : un nouveau bouton en haut à droite change la langue. Geo3D existe en allemand, anglais, français et espagnol. Les commandes peuvent aussi être tapées dans la langue choisie, p. ex. Intersection(g, E) ou Distance(P, E).', 'Idiomas: un botón nuevo arriba a la derecha cambia el idioma. Geo3D está en alemán, inglés, francés y español. Los comandos también se pueden escribir en el idioma elegido, p. ej. Interseccion(g, E) o Distancia(P, E).'],
 ['Kurvendiskussion(f) hat jetzt einen Rechenweg: Definitionsmenge, Polstellen, Symmetrie, Verhalten im Unendlichen, Ableitungen, Nullstellen, Extrem- und Wendepunkte, Monotonie und eine Zusammenfassung.', 'Curve sketching now shows its steps: domain, poles, symmetry, end behavior, derivatives, zeros, extrema and inflection points, monotonicity and a summary.', 'L’étude de fonction affiche maintenant ses étapes : ensemble de définition, pôles, symétrie, comportement à l’infini, dérivées, zéros, extrema et points d’inflexion, monotonie et un résumé.', 'El estudio de la función muestra ahora sus pasos: dominio, polos, simetría, comportamiento en el infinito, derivadas, ceros, extremos y puntos de inflexión, monotonía y un resumen.'],
@@ -6710,10 +6762,22 @@ const MSGX = [
 ['Nur ein „=“ ist erlaubt.', 'Only one “=” is allowed.', 'Un seul « = » est autorisé.', 'Solo se permite un «=».'],
 ['Diese Gleichung kann der Rechenweg noch nicht lösen.', 'This equation cannot be solved step by step yet.', 'Cette équation ne peut pas encore être résolue pas à pas.', 'Esta ecuación aún no se puede resolver paso a paso.'],
 ['Für diese Kombination gibt es noch keinen Rechenweg.', 'There are no steps for this combination yet.', 'Pas encore d’étapes pour cette combinaison.', 'Aún no hay pasos para esta combinación.'],
+['Eine Kugel liegt ganz in der anderen.', 'One sphere lies entirely inside the other.', 'Une sphère est entièrement à l’intérieur de l’autre.', 'Una esfera está completamente dentro de la otra.'],
+['Die Kugeln schneiden oder berühren sich.', 'The spheres intersect or touch.', 'Les sphères se coupent ou se touchent.', 'Las esferas se cortan o se tocan.'],
+['Der Punkt liegt auf der Kugel.', 'The point lies on the sphere.', 'Le point est sur la sphère.', 'El punto está en la esfera.'],
+['Das Objekt berührt die Kugel.', 'The object touches the sphere.', 'L’objet est tangent à la sphère.', 'El objeto es tangente a la esfera.'],
+['Das Objekt schneidet die Kugel.', 'The object intersects the sphere.', 'L’objet coupe la sphère.', 'El objeto corta la esfera.'],
+['Der Punkt liegt in der Kugel: Abstand = r - d', 'The point lies inside the sphere: distance = r - d', 'Le point est à l’intérieur de la sphère : distance = r - d', 'El punto está dentro de la esfera: distancia = r - d'],
+['Abstand = d - r', 'Distance = d - r', 'Distance = d - r', 'Distancia = d - r'],
+['Abstand = d - r₁ - r₂', 'Distance = d - r₁ - r₂', 'Distance = d - r₁ - r₂', 'Distancia = d - r₁ - r₂'],
+['Abstand: nur Punkte, Geraden, Ebenen und Kugeln', 'Distance: only points, lines, planes and spheres', 'Distance : seulement points, droites, plans et sphères', 'Distancia: solo puntos, rectas, planos y esferas'],
+['Volumen(Körper/Kugel) oder Volumen(A, B, C, D)', 'Volume(solid/sphere) or Volume(A, B, C, D)', 'Volume(solide/sphère) ou Volume(A, B, C, D)', 'Volumen(cuerpo/esfera) o Volumen(A, B, C, D)'],
 ['Die Gerade ist parallel', 'The line is parallel', 'La droite est parallèle', 'La recta es paralela'],
 ];
 /* Meldungen mit Platzhaltern: [Muster, en, fr, es]; $1 … werden eingesetzt */
 const MSGR = [
+[/^Abstand = d - (.+)$/, 'Distance = d - $1', 'Distance = d - $1', 'Distancia = d - $1'],
+[/^Der Punkt liegt in der Kugel: Abstand = r - d(.*)$/, 'The point lies inside the sphere: distance = r - d$1', 'Le point est à l’intérieur de la sphère : distance = r - d$1', 'El punto está dentro de la esfera: distancia = r - d$1'],
 [/^Unbekannter Name „(.+)“ im Funktionsterm$/, 'Unknown name “$1” in the function term', 'Nom inconnu « $1 » dans l’expression', 'Nombre desconocido «$1» en la expresión'],
 [/^Unbekannter Name „(.+)“$/, 'Unknown name “$1”', 'Nom inconnu « $1 »', 'Nombre desconocido «$1»'],
 [/^Unerwartetes Zeichen „(.*)“ im Funktionsterm$/, 'Unexpected character “$1” in the function term', 'Caractère inattendu « $1 » dans l’expression', 'Carácter inesperado «$1» en la expresión'],
@@ -6746,6 +6810,7 @@ const MSGR = [
 ];
 /* Wörter und Wendungen (Rest der Meldungen, z. B. Ergebnisse) */
 const PHR = [
+['Abstand zum Mittelpunkt', 'Distance to the center', 'Distance au centre', 'Distancia al centro'],
 ['Steigung der Normalen', 'slope of the normal', 'pente de la normale', 'pendiente de la normal'],
 ['Tangente: ein Berührpunkt', 'Tangent: one point of contact', 'Tangente : un point de contact', 'Tangente: un punto de contacto'],
 ['Schnittgerade mit Richtung', 'Line of intersection with direction', 'Droite d’intersection de direction', 'Recta de intersección con dirección'],
